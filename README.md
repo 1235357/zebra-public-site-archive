@@ -2,7 +2,7 @@
 
 Independent Northwestern University student research · Fall 2026
 
-**Start here:** [Live project and final findings](https://zebra-techdocs-practicum.vercel.app/) · [Executive report (PDF)](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) · [Research harness overview](https://zebra-techdocs-practicum.vercel.app/#agent-progress) · [Case evidence](https://zebra-techdocs-practicum.vercel.app/#cases)
+**Start here:** [Submitted Forge poster (PDF)](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) · [Live project and final findings](https://zebra-techdocs-practicum.vercel.app/) · [Executive report (PDF)](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) · [Research harness overview](https://zebra-techdocs-practicum.vercel.app/#agent-progress) · [Case evidence](https://zebra-techdocs-practicum.vercel.app/#cases)
 
 ## What we built
 
@@ -15,7 +15,7 @@ Independent Northwestern University student research · Fall 2026
 2. Read the [final findings report](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) for writer recommendations and their evidence.
 3. Browse the [case catalogue](https://zebra-techdocs-practicum.vercel.app/#cases) or review the [harness walkthrough](https://zebra-techdocs-practicum.vercel.app/#agent-progress).
 
-The live portal presents 54 public Zebra forum cases plus three historical external references, and a separate 26-page current TechDocs audit. These are reviewed research observations, not device-verified fixes, a representative accuracy benchmark, or customer-approved edits. The harness is described as version 0.56.0 on the portal. A public installable release and Chrome Web Store availability must be verified separately; this README does not imply either has been published.
+The live portal presents 54 public Zebra forum cases plus three historical external references, and a separate 26-page current TechDocs audit. These are reviewed research observations, not device-verified fixes, a representative accuracy benchmark, or customer-approved edits. The harness is described as version 0.56.0 on the portal. The team has submitted the Chrome Web Store package for review; it is not yet verified as publicly installable. A GitHub software release is a separate delivery step. The submitted December 4 poster is preserved unchanged; the live December 7 report includes subsequent work.
 
 This is an independent student project, not official Zebra documentation. Always use the linked official source for production decisions.
 
