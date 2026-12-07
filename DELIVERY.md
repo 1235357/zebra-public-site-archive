@@ -6,7 +6,7 @@ This index distinguishes the original exhibition materials from the evolving res
 
 ## Start with the audience
 
-- **Visitors:** [Submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) → [ten-slide project overview](FORGE_Final_Slides_Preview.pdf) → [interactive cases](https://zebra-techdocs-practicum.vercel.app/#cases).
+- **Visitors:** [Submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) → [ten-slide project overview](FORGE_Final_Slides_Preview.pdf) → [56-second operating demo](FORGE_Actual_Browser_Demo_56s.mp4) → [interactive cases](https://zebra-techdocs-practicum.vercel.app/#cases).
 - **Documentation maintainers:** [Final findings](https://zebra-techdocs-practicum.vercel.app/#findings) → [writer recommendations](https://zebra-techdocs-practicum.vercel.app/#patterns) → [evidence methodology](https://zebra-techdocs-practicum.vercel.app/document-reader/methods.html).
 - **Technical reviewers:** [Harness overview](https://zebra-techdocs-practicum.vercel.app/#agent-progress) → [editable workflow](diagrams/forge-workflow.drawio) → [extension privacy policy](https://zebra-techdocs-practicum.vercel.app/document-reader/privacy-policy.html).
 
@@ -18,6 +18,7 @@ These Git blob IDs identify the exact publicly archived content observed on Dece
 | --- | --- | --- |
 | [Poster PDF](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) | December 4 submission, verified against original attachment | `ef777a334688aa7608c771cf3f6354991fbe28f9` |
 | [Slides PDF](FORGE_Final_Slides_Preview.pdf) | December 6 recording handoff, ten slides; not a video submission receipt | `d323bf161cfd6b173be8df05be9acffd8fd14b59` |
+| [Operating demo MP4](FORGE_Actual_Browser_Demo_56s.mp4) | December 6 actual historical browser recording excerpt, 56 seconds, no audio or live model call | `fa02df5eb28091dc6d1fce5664bc7a6f43b2d004` |
 | [Workflow source](diagrams/forge-workflow.drawio) | Editable conceptual diagram from the recording handoff | `86d708a9c4a492df94438d17dac4dc6848d8f704` |
 | [Workflow SVG](diagrams/forge-workflow.drawio.svg) | Official draw.io export, embedded editable diagram, GitHub preview verified | `4eaecca4e89a97cff4ffb36e50699059d46378be` |
 
