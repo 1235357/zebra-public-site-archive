@@ -1,0 +1,33 @@
+# Forge delivery index
+
+[Back to project](README.md) · [Live project](https://zebra-techdocs-practicum.vercel.app/) · [Findings report](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) · [GitHub Releases](https://github.com/1235357/zebra-public-site-archive/releases)
+
+This index distinguishes the original exhibition materials from the evolving research portal. It is not a claim that a software package has been released or accepted by Zebra.
+
+## Start with the audience
+
+- **Visitors:** [Submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) → [ten-slide project overview](FORGE_Final_Slides_Preview.pdf) → [interactive cases](https://zebra-techdocs-practicum.vercel.app/#cases).
+- **Documentation maintainers:** [Final findings](https://zebra-techdocs-practicum.vercel.app/#findings) → [writer recommendations](https://zebra-techdocs-practicum.vercel.app/#patterns) → [evidence methodology](https://zebra-techdocs-practicum.vercel.app/document-reader/methods.html).
+- **Technical reviewers:** [Harness overview](https://zebra-techdocs-practicum.vercel.app/#agent-progress) → [editable workflow](diagrams/forge-workflow.drawio) → [extension privacy policy](https://zebra-techdocs-practicum.vercel.app/document-reader/privacy-policy.html).
+
+## Archived materials
+
+These Git blob IDs identify the exact publicly archived content observed on December 7, 2026. They are not version numbers or a cryptographic signature. Download the file and use `git hash-object <file>` to compare its blob identifier.
+
+| Material | Provenance | Git blob ID |
+| --- | --- | --- |
+| [Poster PDF](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) | December 4 submission, verified against original attachment | `ef777a334688aa7608c771cf3f6354991fbe28f9` |
+| [Slides PDF](FORGE_Final_Slides_Preview.pdf) | December 6 recording handoff, ten slides; not a video submission receipt | `d323bf161cfd6b173be8df05be9acffd8fd14b59` |
+| [Workflow source](diagrams/forge-workflow.drawio) | Editable conceptual diagram from the recording handoff | `86d708a9c4a492df94438d17dac4dc6848d8f704` |
+| [Workflow SVG](diagrams/forge-workflow.drawio.svg) | Official draw.io export, embedded editable diagram, GitHub preview verified | `4eaecca4e89a97cff4ffb36e50699059d46378be` |
+
+## What is still pending
+
+- The team reports that the v0.56.0 Chrome Web Store candidate has been submitted for review. Public store installation is not confirmed.
+- The final narrated presentation video has not been verified here; the silent recording master is not presented as a completed video.
+- The live portal and case drafts are research outputs, not approved official Zebra documentation. Installation, production acceptance, and reduced support demand have not been demonstrated.
+- This public archive does not assert an open-source license for third-party Zebra material or for the separately maintained extension. See the appropriate rights notices before reuse.
+
+The site contains the latest research presentation. Original submitted artifacts remain unchanged.
+
+[Back to project](README.md)
