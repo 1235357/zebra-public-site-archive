@@ -63,6 +63,11 @@ Start with the live website; no installation is required to browse the case evid
 
 **Question → product and edition → official evidence → answer, clarify or review → compare cases → writer guidance**
 
+<p align="center">
+  <a href="diagrams/forge-workflow.drawio.svg"><img src="diagrams/forge-workflow.drawio.svg" alt="Evidence workflow: developer question, official guides, evidence check, then answer or clarify and writer review" width="850"/></a><br/>
+  <sub>FORGE presentation workflow · <a href="diagrams/forge-workflow.drawio.svg">vector preview</a> · <a href="diagrams/forge-workflow.drawio">editable draw.io source</a></sub>
+</p>
+
 The browser-native harness separates intake, discovery, retrieval, analysis, independent review, evidence checking, cross-case comparison and writer output. Candidate findings are reviewed against original source passages; missing information remains unresolved rather than becoming an unsupported claim.
 
 The December 7 portal presents a **54-case public Zebra forum inventory**, three separately identified historical references, and a **26-page live TechDocs audit**. These research observations have different denominators and must not be combined into a model-accuracy or product-reliability score.
