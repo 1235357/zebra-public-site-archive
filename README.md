@@ -15,7 +15,7 @@ Find the right documentation. Answer from evidence. Improve the guides when the 
 
 [**Open interactive project →**](https://zebra-techdocs-practicum.vercel.app/) · [Read final report](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) · [View submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) · [Presentation slides](FORGE_Final_Slides_Preview.pdf)
 
-[Overview](#overview) · [Interactive demo](#interactive-demo) · [Method](#method) · [Deliverables](#deliverables) · [Release status](#release-status) · [Evidence & limitations](#evidence-and-limitations)
+[Overview](#overview) · [Interactive demo](#interactive-demo) · [Method](#method) · [Deliverables](#deliverables) · [Delivery index](DELIVERY.md) · [Release status](#release-status) · [Evidence & limitations](#evidence-and-limitations)
 
 </div>
 
@@ -87,6 +87,7 @@ The December 7 portal presents a **54-case public Zebra forum inventory**, three
 | Prospective audit results | [Excel workbook](https://zebra-techdocs-practicum.vercel.app/document-reader/prospective-harness-workbook.xlsx) |
 | Browser research harness | [Visual walkthrough](https://zebra-techdocs-practicum.vercel.app/#agent-progress) |
 | Privacy and data handling | [Extension privacy policy](https://zebra-techdocs-practicum.vercel.app/document-reader/privacy-policy.html) |
+| Artifact provenance and audience paths | [Delivery index](DELIVERY.md) |
 | Previous review snapshots and methods | [Development history](HISTORY.md) |
 
 The exact submitted poster is retained as an archival milestone. The slides are the verified December 6 recording handoff, not a claim of final video submission. The live December 7 report includes subsequent research; the two artifacts are not silently substituted for one another.
