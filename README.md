@@ -1,4 +1,28 @@
-# Zebra software questions and documentation
+# Zebra TechDocs Documentation Study
+
+Independent Northwestern University student research · Fall 2026
+
+**Start here:** [Live project and final findings](https://zebra-techdocs-practicum.vercel.app/) · [Executive report (PDF)](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) · [Research harness overview](https://zebra-techdocs-practicum.vercel.app/#agent-progress) · [Case evidence](https://zebra-techdocs-practicum.vercel.app/#cases)
+
+## What we built
+
+- A documentation review workflow that connects public developer questions to version-specific official TechDocs, distinguishes existing answers from evidence gaps, and proposes reviewable editorial changes.
+- A reusable browser-native research harness for documentation teams. It is designed to retain local evidence, make citations inspectable, and draft answers and revisions for human review.
+
+## For Forge visitors
+
+1. Open the [live project](https://zebra-techdocs-practicum.vercel.app/) for the December 7 delivery overview.
+2. Read the [final findings report](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) for writer recommendations and their evidence.
+3. Browse the [case catalogue](https://zebra-techdocs-practicum.vercel.app/#cases) or review the [harness walkthrough](https://zebra-techdocs-practicum.vercel.app/#agent-progress).
+
+The live portal presents 54 public Zebra forum cases plus three historical external references, and a separate 26-page current TechDocs audit. These are reviewed research observations, not device-verified fixes, a representative accuracy benchmark, or customer-approved edits. The harness is described as version 0.56.0 on the portal. A public installable release and Chrome Web Store availability must be verified separately; this README does not imply either has been published.
+
+This is an independent student project, not official Zebra documentation. Always use the linked official source for production decisions.
+
+## Development history
+
+<details>
+<summary>Historical review snapshots and methodological notes (November 2026)</summary>
 
 Developers use Zebra devices to scan barcodes and run business applications. When something goes wrong, they often have to piece together forum discussions, documentation, and details about their device and software version. A plausible answer may still leave them unsure what to try next.
 
@@ -182,3 +206,5 @@ Previous review snapshot (r32, 2026-11-19): [30 proposed revisions or review cas
 Previous review snapshot (r33, 2026-11-19): [31 proposed documentation revisions](https://zebra-techdocs-practicum.vercel.app/). The [DataWedge 7.3 Scanner Input Plug-in proposal](https://zebra-techdocs-practicum.vercel.app/document-reader/dw73-suspend/index.html#suspend-result-vs-status) adds guidance for comparing a suspend command result to the active profile's separate scanner-state notification. It preserves all six code blocks and does not diagnose the reported TC21 or promise a time to transition. Both exports match r33.
 
 Historical review snapshot (r34, 2026-11-19): [32 proposed documentation revisions](https://zebra-techdocs-practicum.vercel.app/). The [EMDK 13.0 Basic Scanning tutorial proposal](https://zebra-techdocs-practicum.vercel.app/document-reader/emdk13-et51ce/index.html#terminal-model-build-runtime) adds a device, Android build, and EMDK runtime check and replaces a stale 6.10 link with the same-edition programming guide. It preserves 22 code blocks and reuses three verified screenshots. It does not establish the reporter's specific compatibility or device failure. Both online exports match r34.
+
+</details>
