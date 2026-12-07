@@ -22,6 +22,14 @@ These Git blob IDs identify the exact publicly archived content observed on Dece
 | [Workflow source](diagrams/forge-workflow.drawio) | Editable conceptual diagram from the recording handoff | `86d708a9c4a492df94438d17dac4dc6848d8f704` |
 | [Workflow SVG](diagrams/forge-workflow.drawio.svg) | Official draw.io export, embedded editable diagram, GitHub preview verified | `4eaecca4e89a97cff4ffb36e50699059d46378be` |
 
+## Live findings report: observed snapshot
+
+The [December 7 executive findings PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) was independently downloaded on December 7, 2026 UTC (4 pages, 141,073 bytes). It remains a live portal artifact, not an immutable GitHub archive or a confirmed client-approved report.
+
+- SHA-256 of the observed bytes: `5f16c00d313a727df2396b664b77f71c4f11a41c2e6c8b26047feb4cdc09b6dd`.
+- Verify a downloaded copy with `sha256sum Zebra_Final_Findings_20261207.pdf`. The live file may change; a different digest is a different artifact.
+- Reported harness test counts, cost estimates and retrospective research observations are distinct from demonstrated customer acceptance. No store approval, production adoption or zero total maintenance cost is implied.
+
 ## What is still pending
 
 - The team reports that the v0.56.0 Chrome Web Store candidate has been submitted for review. Public store installation is not confirmed.
