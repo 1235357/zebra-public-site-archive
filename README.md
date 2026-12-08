@@ -15,6 +15,8 @@ Find the right documentation. Answer from evidence. Improve the guides when the 
 
 [**Open interactive project →**](https://zebra-techdocs-practicum.vercel.app/) · [Read final report (archived PDF)](Zebra_Final_Findings_20261207.pdf) · [View submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) · [Presentation slides](FORGE_Final_Slides_Preview.pdf) · [Watch 56s demo](FORGE_Actual_Browser_Demo_56s.mp4)
 
+[**Download exhibition materials (Release)**](https://github.com/1235357/zebra-public-site-archive/releases/tag/forge-2026-exhibition)
+
 [Overview](#overview) · [Interactive demo](#interactive-demo) · [Method](#method) · [Deliverables](#deliverables) · [Delivery index](DELIVERY.md) · [Release status](#release-status) · [Evidence & limitations](#evidence-and-limitations)
 
 </div>
@@ -102,6 +104,7 @@ The exact submitted poster is retained as an archival milestone. The slides are 
 | Website | [Public interactive project](https://zebra-techdocs-practicum.vercel.app/) |
 | Browser research harness | v0.56.0 candidate, as displayed on the portal |
 | Chrome Web Store | Team reports submission; review pending, public installability not verified |
+| FORGE exhibition archive | [Published exhibition materials](https://github.com/1235357/zebra-public-site-archive/releases/tag/forge-2026-exhibition) · four original artifacts and SHA-256 manifest; not an installable software release |
 | GitHub software package | [Releases](https://github.com/1235357/zebra-public-site-archive/releases) · public software release not yet established |
 
 Public source and downloadable packages are separate from Chrome Web Store approval. Do not assume installation or production approval from a candidate version number.
