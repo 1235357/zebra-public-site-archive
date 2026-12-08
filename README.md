@@ -13,7 +13,7 @@ Find the right documentation. Answer from evidence. Improve the guides when the 
 [![Chrome Web Store review](https://img.shields.io/badge/Chrome_Web_Store-Submitted_%C2%B7_Review_pending-C58A25?style=flat-square)](#release-status)
 [![Research scope](https://img.shields.io/badge/Evidence-Public_sources_only-53647A?style=flat-square)](#evidence-and-limitations)
 
-[**Open interactive project →**](https://zebra-techdocs-practicum.vercel.app/) · [Read final report](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) · [View submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) · [Presentation slides](FORGE_Final_Slides_Preview.pdf) · [Watch 56s demo](FORGE_Actual_Browser_Demo_56s.mp4)
+[**Open interactive project →**](https://zebra-techdocs-practicum.vercel.app/) · [Read final report (archived PDF)](Zebra_Final_Findings_20261207.pdf) · [View submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) · [Presentation slides](FORGE_Final_Slides_Preview.pdf) · [Watch 56s demo](FORGE_Actual_Browser_Demo_56s.mp4)
 
 [Overview](#overview) · [Interactive demo](#interactive-demo) · [Method](#method) · [Deliverables](#deliverables) · [Delivery index](DELIVERY.md) · [Release status](#release-status) · [Evidence & limitations](#evidence-and-limitations)
 
@@ -83,7 +83,7 @@ The December 7 portal presents a **54-case public Zebra forum inventory** (`31` 
 | **Original Forge poster** · submitted December 4, 2026 | [PDF](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) |
 | **Forge presentation slides** · December 6 recording handoff | [10-slide PDF](FORGE_Final_Slides_Preview.pdf) |
 | **Actual browser demonstration** · 56-second silent excerpt | [MP4](FORGE_Actual_Browser_Demo_56s.mp4) |
-| **Final executive findings** · December 7, 2026 | [PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) |
+| **Final executive findings** · December 7, 2026 | [Archived PDF](Zebra_Final_Findings_20261207.pdf) · [Live PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) |
 | Live case catalogue and editorial review | [Interactive site](https://zebra-techdocs-practicum.vercel.app/#cases) |
 | Prospective audit results | [Excel workbook](https://zebra-techdocs-practicum.vercel.app/document-reader/prospective-harness-workbook.xlsx) |
 | Browser research harness | [Visual walkthrough](https://zebra-techdocs-practicum.vercel.app/#agent-progress) |
@@ -91,7 +91,7 @@ The December 7 portal presents a **54-case public Zebra forum inventory** (`31` 
 | Artifact provenance and audience paths | [Delivery index](DELIVERY.md) |
 | Previous review snapshots and methods | [Development history](HISTORY.md) |
 
-The exact submitted poster is retained as an archival milestone. The slides are the verified December 6 recording handoff, not a claim of final video submission. The live December 7 report includes subsequent research; the two artifacts are not silently substituted for one another.
+The exact submitted poster is retained as an archival milestone. The slides are the verified December 6 recording handoff, not a claim of final video submission. The live December 7 report includes subsequent research; the two artifacts are not silently substituted for one another. The archived executive report is the exact four-page public Vercel PDF retrieved December 8, 2026 (SHA-256 `e9eb3a0ced17840e17d9be0a9248c5f3034871feab5c41dd55f53f3f5108398a`). Cost and maintenance figures are estimates, not measured customer operating costs.
 
 [↑ Back to top](#techdocs-guide)
 
