@@ -7,7 +7,7 @@ This index distinguishes the original exhibition materials from the evolving res
 ## Start with the audience
 
 - **Visitors:** [Submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) → [ten-slide project overview](FORGE_Final_Slides_Preview.pdf) → [56-second operating demo](FORGE_Actual_Browser_Demo_56s.mp4) → [interactive cases](https://zebra-techdocs-practicum.vercel.app/#cases).
-- **Documentation maintainers:** [Final findings](https://zebra-techdocs-practicum.vercel.app/#findings) → [writer recommendations](https://zebra-techdocs-practicum.vercel.app/#patterns) → [evidence methodology](https://zebra-techdocs-practicum.vercel.app/document-reader/methods.html).
+- **Documentation maintainers:** [Final findings & 4 writer checks](https://zebra-techdocs-practicum.vercel.app/#findings) → [9 live TechDocs quick-win findings](https://zebra-techdocs-practicum.vercel.app/#live-techdocs-audit) → [evidence methodology](https://zebra-techdocs-practicum.vercel.app/document-reader/methods.html).
 - **Technical reviewers:** [Harness overview](https://zebra-techdocs-practicum.vercel.app/#agent-progress) → [editable workflow](diagrams/forge-workflow.drawio) → [extension privacy policy](https://zebra-techdocs-practicum.vercel.app/document-reader/privacy-policy.html).
 
 ## Archived materials
@@ -24,9 +24,9 @@ These Git blob IDs identify the exact publicly archived content observed on Dece
 
 ## Live findings report: observed snapshot
 
-The [December 7 executive findings PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) was independently downloaded on December 7, 2026 UTC (4 pages, 141,073 bytes). It remains a live portal artifact, not an immutable GitHub archive or a confirmed client-approved report.
+The [December 7 executive findings PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) was independently downloaded on December 7, 2026 UTC (4 pages, 217,802 bytes). It remains a live portal artifact, not an immutable GitHub archive or a confirmed client-approved report.
 
-- SHA-256 of the observed bytes: `5f16c00d313a727df2396b664b77f71c4f11a41c2e6c8b26047feb4cdc09b6dd`.
+- SHA-256 of the observed bytes: `e9eb3a0ced17840e17d9be0a9248c5f3034871feab5c41dd55f53f3f5108398a`.
 - Verify a downloaded copy with `sha256sum Zebra_Final_Findings_20261207.pdf`. The live file may change; a different digest is a different artifact.
 - Reported harness test counts, cost estimates and retrospective research observations are distinct from demonstrated customer acceptance. No store approval, production adoption or zero total maintenance cost is implied.
 

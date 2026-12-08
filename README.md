@@ -33,12 +33,12 @@ Find the right documentation. Answer from evidence. Improve the guides when the 
 
 Developers often need to combine a forum question, version-specific product documentation, prerequisites, and device context before they can act. A plausible AI reply is not the same as a supported answer.
 
-TechDocs Guide is an independent student research project with two complementary goals:
+TechDocs Guide is an independent student research project with two complementary goals—summarized in plain English on the [redesigned 4-tab executive report portal](https://zebra-techdocs-practicum.vercel.app/) and [4-page executive findings PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf):
 
-| Improve the guides | Support reliable answers |
+| Outcome 1 · Improve Docs Before Questions Arise | Outcome 2 · Answer Questions Faster From Today's Docs |
 | --- | --- |
-| Identify recurring documentation barriers and evidence-backed editorial candidates. | Retrieve relevant official passages, distinguish answerable from uncertain cases, and draft reviewable replies. |
-| [Explore writer recommendations](https://zebra-techdocs-practicum.vercel.app/#patterns) | [Explore the research harness](https://zebra-techdocs-practicum.vercel.app/#agent-progress) |
+| Apply **4 pre-release writer checks** across shared page templates and review **9 live TechDocs quick-win findings** verified on December 7, 2026. | Keep already-clear pages unchanged (**14 of 54** reviewed cases needed no edit) and draft doc-cited forum replies—or ask for missing runtime/log facts (**8 of 54** cases). |
+| [Read 4 Writer Checks](https://zebra-techdocs-practicum.vercel.app/#patterns) · [See 9 Live Findings](https://zebra-techdocs-practicum.vercel.app/#live-techdocs-audit) | [Browse 54-Case Catalogue & Diffs](https://zebra-techdocs-practicum.vercel.app/#cases) · [Optional Zero-DB Chrome Tool](https://zebra-techdocs-practicum.vercel.app/#agent-progress) |
 
 ## Interactive demo
 
@@ -70,7 +70,7 @@ Start with the live website; no installation is required to browse the case evid
 
 The browser-native harness separates intake, discovery, retrieval, analysis, independent review, evidence checking, cross-case comparison and writer output. Candidate findings are reviewed against original source passages; missing information remains unresolved rather than becoming an unsupported claim.
 
-The December 7 portal presents a **54-case public Zebra forum inventory**, three separately identified historical references, and a **26-page live TechDocs audit**. These research observations have different denominators and must not be combined into a model-accuracy or product-reliability score.
+The December 7 portal presents a **54-case public Zebra forum inventory** (`31` editorial candidates, `14` already-clear negative controls kept unchanged, `8` requiring runtime/log facts first, and `1` internal draft-action note correction), three separately identified historical Stack Overflow references (`57` catalogue rows total), and **9 live TechDocs quick-win findings** verified directly on `techdocs.zebra.com`. These research observations have different denominators and must not be combined into a model-accuracy or product-reliability score.
 
 [Read the evidence methodology](https://zebra-techdocs-practicum.vercel.app/document-reader/methods.html) · [Explore coverage](https://zebra-techdocs-practicum.vercel.app/document-reader/coverage-review.html)
 
