@@ -1,5 +1,7 @@
 # Forge delivery index
 
+**Start here: [Customer decision brief (two-page PDF)](Zebra_Client_Decision_Brief.pdf) · [Editable Markdown](Zebra_Client_Decision_Brief.md).** The December 7 report below is preserved for historical traceability, not the current brief. The new PDF was generated from rechecked public sources; SHA-256 `e5331403dc447e75bf4a0e59f903259c87cfc409bbbcdf8cb04620c935f566c6`.
+
 [Back to project](README.md) · [Live project](https://zebra-techdocs-practicum.vercel.app/) · [Findings report](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) · [Exhibition Release](https://github.com/1235357/zebra-public-site-archive/releases/tag/forge-2026-exhibition)
 
 The [published exhibition release](https://github.com/1235357/zebra-public-site-archive/releases/tag/forge-2026-exhibition) contains four verified public artifacts and their SHA-256 manifest, pinned to archive commit `1e1e2b3`. This index distinguishes the original exhibition materials from the evolving research portal. It is not a claim that a software package has been released or accepted by Zebra.
