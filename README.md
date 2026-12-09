@@ -13,7 +13,7 @@ Find the right documentation. Answer from evidence. Improve the guides when the 
 [![Chrome Web Store review](https://img.shields.io/badge/Chrome_Web_Store-Submitted_%C2%B7_Review_pending-C58A25?style=flat-square)](#release-status)
 [![Research scope](https://img.shields.io/badge/Evidence-Public_sources_only-53647A?style=flat-square)](#evidence-and-limitations)
 
-[**Open interactive project →**](https://zebra-techdocs-practicum.vercel.app/) · [Read final report (archived PDF)](Zebra_Final_Findings_20261207.pdf) · [View submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) · [Presentation slides](FORGE_Final_Slides_Preview.pdf) · [Watch 56s demo](FORGE_Actual_Browser_Demo_56s.mp4)
+[**Open interactive project →**](https://zebra-techdocs-practicum.vercel.app/) · [Read customer decision brief (2-page PDF)](Zebra_Client_Decision_Brief.pdf) · [December 7 research snapshot](Zebra_Final_Findings_20261207.pdf) · [View submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) · [Presentation slides](FORGE_Final_Slides_Preview.pdf) · [Watch 56s demo](FORGE_Actual_Browser_Demo_56s.mp4)
 
 [**Download exhibition materials (Release)**](https://github.com/1235357/zebra-public-site-archive/releases/tag/forge-2026-exhibition)
 
@@ -35,11 +35,11 @@ Find the right documentation. Answer from evidence. Improve the guides when the 
 
 Developers often need to combine a forum question, version-specific product documentation, prerequisites, and device context before they can act. A plausible AI reply is not the same as a supported answer.
 
-TechDocs Guide is an independent student research project with two complementary goals—summarized in plain English on the [redesigned 4-tab executive report portal](https://zebra-techdocs-practicum.vercel.app/) and [4-page executive findings PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf):
+Start with the [two-page customer decision brief](Zebra_Client_Decision_Brief.pdf) ([editable text](Zebra_Client_Decision_Brief.md)). It separates verified document contradictions, candidate editorial actions, and conditional support answers. TechDocs Guide is an independent student research project with two complementary goals—summarized in plain English on the [redesigned 4-tab executive report portal](https://zebra-techdocs-practicum.vercel.app/) and [4-page executive findings PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf):
 
 | Outcome 1 · Improve Docs Before Questions Arise | Outcome 2 · Answer Questions Faster From Today's Docs |
 | --- | --- |
-| Apply **4 pre-release writer checks** across shared page templates and review **9 live TechDocs quick-win findings** verified on December 7, 2026. | Keep already-clear pages unchanged (**14 of 54** reviewed cases needed no edit) and draft doc-cited forum replies—or ask for missing runtime/log facts (**8 of 54** cases). |
+| Apply **4 pre-release writer checks** across shared page templates and review **9 live TechDocs quick-win findings** verified on December 7, 2026. | Review existing guidance before changing pages (**14 of 54** provisional retain decisions) and draft doc-cited forum replies—or ask for missing runtime/log facts (**8 of 54** cases). |
 | [Read 4 Writer Checks](https://zebra-techdocs-practicum.vercel.app/#patterns) · [See 9 Live Findings](https://zebra-techdocs-practicum.vercel.app/#live-techdocs-audit) | [Browse 54-Case Catalogue & Diffs](https://zebra-techdocs-practicum.vercel.app/#cases) · [Optional Zero-DB Chrome Tool](https://zebra-techdocs-practicum.vercel.app/#agent-progress) |
 
 ## Interactive demo
@@ -72,7 +72,7 @@ Start with the live website; no installation is required to browse the case evid
 
 The browser-native harness separates intake, discovery, retrieval, analysis, independent review, evidence checking, cross-case comparison and writer output. Candidate findings are reviewed against original source passages; missing information remains unresolved rather than becoming an unsupported claim.
 
-The December 7 portal presents a **54-case public Zebra forum inventory** (`31` editorial candidates, `14` already-clear negative controls kept unchanged, `8` requiring runtime/log facts first, and `1` internal draft-action note correction), three separately identified historical Stack Overflow references (`57` catalogue rows total), and **9 live TechDocs quick-win findings** verified directly on `techdocs.zebra.com`. These research observations have different denominators and must not be combined into a model-accuracy or product-reliability score.
+The December 7 research snapshot presents a **54-case public Zebra forum inventory** (`31` editorial candidates, `14` already-clear negative controls kept unchanged, `8` requiring runtime/log facts first, and `1` internal draft-action note correction), three separately identified historical Stack Overflow references (`57` catalogue rows total), and **9 live TechDocs quick-win findings** verified directly on `techdocs.zebra.com`. These research observations have different denominators and must not be combined into a model-accuracy or product-reliability score.
 
 [Read the evidence methodology](https://zebra-techdocs-practicum.vercel.app/document-reader/methods.html) · [Explore coverage](https://zebra-techdocs-practicum.vercel.app/document-reader/coverage-review.html)
 
@@ -85,7 +85,7 @@ The December 7 portal presents a **54-case public Zebra forum inventory** (`31` 
 | **Original Forge poster** · submitted December 4, 2026 | [PDF](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) |
 | **Forge presentation slides** · December 6 recording handoff | [10-slide PDF](FORGE_Final_Slides_Preview.pdf) |
 | **Actual browser demonstration** · 56-second silent excerpt | [MP4](FORGE_Actual_Browser_Demo_56s.mp4) |
-| **Final executive findings** · December 7, 2026 | [Archived PDF](Zebra_Final_Findings_20261207.pdf) · [Live PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) |
+| **Historical executive findings** · December 7, 2026 | [Archived PDF](Zebra_Final_Findings_20261207.pdf) · [Live PDF](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) |
 | Live case catalogue and editorial review | [Interactive site](https://zebra-techdocs-practicum.vercel.app/#cases) |
 | Prospective audit results | [Excel workbook](https://zebra-techdocs-practicum.vercel.app/document-reader/prospective-harness-workbook.xlsx) |
 | Browser research harness | [Visual walkthrough](https://zebra-techdocs-practicum.vercel.app/#agent-progress) |
