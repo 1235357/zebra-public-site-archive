@@ -17,7 +17,7 @@ Zebra asked what would help developers get an answer before posting, and what su
 
 The case reader ties each decision to the forum question and the official guide. All 54 cases include two source views and links to the original pages. The wider views show the forum question and neighboring guide text, not only isolated sentences. Editorial decisions are not a model benchmark, product defect rate, or proof of fewer support requests.
 
-[Follow-up: can the original guides answer?](https://1235357.github.io/zebra-public-site-archive/original-docs-pilot.html) reviews 17 newly sampled public questions separately from the 54 editorial cases. It is a manual evidence check, not a model benchmark.
+[Follow-up: can the original guides answer?](https://1235357.github.io/zebra-public-site-archive/original-docs-pilot.html) reviews 34 newly sampled public questions separately from the 54 editorial cases. It is a manual evidence check, not a model benchmark.
 
 ## Repository map
 
