@@ -4,7 +4,7 @@
 
 Independent Northwestern FORGE student research · Zebra Enterprise Mobile Computing software · Fall 2026.
 
-[**Read the one-page customer decision brief**](Zebra_Action_Brief_20261211.pdf) · [Open the interactive report](https://zebra-techdocs-practicum.vercel.app/) · [See the supporting evidence](Zebra_Writer_Check_Evidence_20261211.md)
+[**Read the customer brief (PDF)**](Zebra_Findings_Decision_Brief.pdf) · [How we reached the findings](METHOD.md) · [Try the browser prototype](plugin/README.md) · [Open the project site](https://zebra-techdocs-practicum.vercel.app/)
 
 ## What we recommend
 
@@ -20,13 +20,13 @@ The current case register contains **54 public Zebra forum questions** and three
 
 ## Explore the evidence
 
-- [Current one-page brief (PDF)](Zebra_Action_Brief_20261211.pdf) · [Editable text](Zebra_Action_Brief_20261211.md)
+- [Current customer brief](Zebra_Findings_Decision_Brief.pdf) · [Editable text](Zebra_Findings_Decision_Brief.md) · [Earlier Dec 11 snapshot](Zebra_Action_Brief_20261211.pdf)
 - [Supporting writer checks and versioned evidence](Zebra_Writer_Check_Evidence_20261211.md)
 - [Four candidate writer checks and current findings](https://zebra-techdocs-practicum.vercel.app/#findings)
 - [Case catalogue, source links, draft revisions, CSV/XLSX](https://zebra-techdocs-practicum.vercel.app/#cases)
 - [Evidence methodology](https://zebra-techdocs-practicum.vercel.app/document-reader/methods.html) · [Coverage](https://zebra-techdocs-practicum.vercel.app/document-reader/coverage-review.html)
 
-No installation is needed to read the report. The optional [browser research tool](https://zebra-techdocs-practicum.vercel.app/#agent-progress) is prototype software for future reviews; public installability and customer acceptance are not established here. Local storage can avoid a dedicated database service, but model inference, support, maintenance and distribution still have costs.
+No installation is needed to read the report. The optional [browser prototype](plugin/README.md) is available for manual evaluation on GitHub. The team reports that Chrome Web Store review is pending; store installation and customer acceptance are not confirmed. Local storage can avoid a dedicated database service, but model inference, support, maintenance and distribution still have costs.
 
 ## Archived project materials
 

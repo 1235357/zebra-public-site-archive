@@ -1,8 +1,8 @@
 # Forge delivery index
 
-**Start here: [Customer decision brief (one-page PDF, Dec 11)](Zebra_Action_Brief_20261211.pdf) · [Editable Markdown](Zebra_Action_Brief_20261211.md).** No installation required. The [supporting writer evidence](Zebra_Writer_Check_Evidence_20261211.md) explains the evidence, counterexample, and unverified behavior.
+**Start here: [Customer brief](Zebra_Findings_Decision_Brief.pdf) · [Editable text](Zebra_Findings_Decision_Brief.md) · [Method and evaluation](METHOD.md) · [Plugin and screenshots](plugin/README.md).**
 
-Current artifact SHA-256: PDF `82b7eb07f6c367c08442523641cccaf73c9da270f0e8e11b7a780a7baa014dea` (74,357 bytes); Markdown `e57a352439de3816b571430e1c271a3c2ae89f0174f8659ac61ed7d18f57d753` (3,817 bytes).
+See [current checksums](CUSTOMER_SHA256SUMS). The [first Dec 11 snapshot](Zebra_Action_Brief_20261211.pdf) is preserved unchanged.
 
 The [December 8 two-page brief](Zebra_Client_Decision_Brief.pdf) and [editable source](Zebra_Client_Decision_Brief.md) remain unchanged, with PDF SHA-256 `e5331403dc447e75bf4a0e59f903259c87cfc409bbbcdf8cb04620c935f566c6`. The December 7 report is the earlier research snapshot.
 
