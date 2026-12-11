@@ -6,6 +6,14 @@ Review a public Zebra developer question against the right TechDocs release. Fol
 
 [Extension guide on the project site](https://1235357.github.io/zebra-public-site-archive/extension.html)
 
+## One review, end to end
+
+<img src="../docs/figures/extension-review-flow.svg" width="840" alt="Provide a public question, inspect exact passages, then export or hold the draft">
+
+- **Sources:** enter a public forum URL and the matching TechDocs edition if known.
+- **Evidence:** open the original passage; check that the section supports the claim and applies to the release.
+- **Output:** if a required fact is missing, keep the question open rather than publishing an answer.
+
 ## What you can do
 
 <table>

@@ -1,29 +1,24 @@
-# Zebra TechDocs study
+# Zebra TechDocs research
 
-**Where do developers get stuck in Zebra TechDocs?**
+**Fix the obstacles that recur. Use the existing guide when it already answers the question.**
 
-[Read the report online](https://1235357.github.io/zebra-public-site-archive/) · [Inspect the case register](https://1235357.github.io/zebra-public-site-archive/cases.html)
+[Read the online report](https://1235357.github.io/zebra-public-site-archive/) · [Explore the 54 cases](https://1235357.github.io/zebra-public-site-archive/cases.html) · [Try the optional extension](https://1235357.github.io/zebra-public-site-archive/extension.html)
 
-<img src="docs/figures/research-scope.svg" alt="2,852 forum posts screened; 54 cases reviewed; writer checks, cited answers and draft edits" width="840">
+<p align="center"><img src="docs/figures/case-patterns.svg" width="840" alt="Fifty-four public cases organized into four recurring themes, split by editorial decision"></p>
 
-A developer wanted to send logs off a device. The reply described sending a file in the other direction. We checked the upload field in two editions of Zebra's guide and found it described as both source and destination.
+Zebra asked what would help developers get an answer before posting, and what support could answer from the existing documentation after they post. We screened 2,852 public threads and reviewed 54 cases against relevant TechDocs. The result is four checks writers can apply across cases, not 54 proposed edits.
 
-<img src="docs/figures/transfer-direction.svg" alt="The support reply's download and the developer's upload go in opposite directions" width="840">
-
-## What Zebra can use
-
-| If you want to… | Start here |
+| Check | First case to open |
 | --- | --- |
-| Decide what to fix | Read the [online report](https://1235357.github.io/zebra-public-site-archive/). Start with StageNow direction, DataWedge result names, and an Enterprise Home Screen case that needs no rewrite. |
-| Check the evidence | Use the [case register](https://1235357.github.io/zebra-public-site-archive/cases.html) and its links to versioned source sections and proposed edits. |
-| Reuse the review method | Follow the manual checks and prompt design in [How we reached the result](https://1235357.github.io/zebra-public-site-archive/#method). |
-| Try the browser tool | Open the [optional extension page](https://1235357.github.io/zebra-public-site-archive/extension.html) or the [GitHub evaluation package](plugin/). The report works without it. |
+| Make the described action agree with the field or example | [StageNow upload vs. download](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-1307bb38010b04a6) |
+| Show how to tell setup from success | [Arming and triggering a scanner](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-2dd3a3d61dccff00) |
+| Name the release or platform that the steps apply to | [SDK edition vs. NuGet package version](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-87952b19266547c4) |
+| Link the next relevant step where it is needed | [Enterprise Home Screen link removal](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-00924fd080651624) |
 
-No device behavior or support-volume improvement was established by this review. The source and example comparisons are scoped to the editions cited in the report.
+The case reader ties each decision to the forum question and the official guide. All 54 cases include highlighted images of both sources, plus links to the original pages. Editorial decisions are not a model benchmark, product defect rate, or proof of fewer support requests.
 
-<details>
-<summary>Build and edit the public report</summary>
+## Repository map
 
-The readable source is `docs/index.html`; style is in `docs/report.css`. Figures in `docs/figures/` include editable `.drawio` files. PDF is an optional offline copy of the same report. The website needs no extension, API key or login. Figure links open directly from the case and are also available as editable sources.
-
-</details>
+- [Online report and figures](docs/): the source served from `main /docs`. Draw.io files, vector exports, and PDF are together.
+- [Pattern assignments](docs/pattern-index.json) and [source-image provenance](docs/evidence-sources.json): case IDs, source URLs, and capture hashes.
+- [Extension evaluation](plugin/): frozen package, screenshots, and setup. Installation is not required for the report.
