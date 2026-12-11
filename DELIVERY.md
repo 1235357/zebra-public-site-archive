@@ -1,6 +1,10 @@
 # Forge delivery index
 
-**Start here: [Customer decision brief (two-page PDF)](Zebra_Client_Decision_Brief.pdf) · [Editable Markdown](Zebra_Client_Decision_Brief.md).** The December 7 report below is preserved for historical traceability, not the current brief. The new PDF was generated from rechecked public sources; SHA-256 `e5331403dc447e75bf4a0e59f903259c87cfc409bbbcdf8cb04620c935f566c6`.
+**Start here: [Customer decision brief (one-page PDF, Dec 11)](Zebra_Action_Brief_20261211.pdf) · [Editable Markdown](Zebra_Action_Brief_20261211.md).** No installation required. The [supporting writer evidence](Zebra_Writer_Check_Evidence_20261211.md) explains the evidence, counterexample, and unverified behavior.
+
+Current artifact SHA-256: PDF `82b7eb07f6c367c08442523641cccaf73c9da270f0e8e11b7a780a7baa014dea` (74,357 bytes); Markdown `e57a352439de3816b571430e1c271a3c2ae89f0174f8659ac61ed7d18f57d753` (3,817 bytes).
+
+The [December 8 two-page brief](Zebra_Client_Decision_Brief.pdf) and [editable source](Zebra_Client_Decision_Brief.md) remain unchanged, with PDF SHA-256 `e5331403dc447e75bf4a0e59f903259c87cfc409bbbcdf8cb04620c935f566c6`. The December 7 report is the earlier research snapshot.
 
 [Back to project](README.md) · [Live project](https://zebra-techdocs-practicum.vercel.app/) · [Findings report](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Final_Findings_20261207.pdf) · [Exhibition Release](https://github.com/1235357/zebra-public-site-archive/releases/tag/forge-2026-exhibition)
 
@@ -9,7 +13,7 @@ The [published exhibition release](https://github.com/1235357/zebra-public-site-
 ## Start with the audience
 
 - **Visitors:** [Submitted poster](Zebra_TechDocs_Guide_FINAL_POSTER.pdf) → [ten-slide project overview](FORGE_Final_Slides_Preview.pdf) → [56-second operating demo](FORGE_Actual_Browser_Demo_56s.mp4) → [interactive cases](https://zebra-techdocs-practicum.vercel.app/#cases).
-- **Documentation maintainers:** [Final findings & 4 writer checks](https://zebra-techdocs-practicum.vercel.app/#findings) → [9 live TechDocs quick-win findings](https://zebra-techdocs-practicum.vercel.app/#live-techdocs-audit) → [evidence methodology](https://zebra-techdocs-practicum.vercel.app/document-reader/methods.html).
+- **Documentation maintainers:** [One-page decision brief](Zebra_Action_Brief_20261211.pdf) → [supporting writer checks](Zebra_Writer_Check_Evidence_20261211.md) → [document review](https://zebra-techdocs-practicum.vercel.app/#live-techdocs-audit).
 - **Technical reviewers:** [Harness overview](https://zebra-techdocs-practicum.vercel.app/#agent-progress) → [editable workflow](diagrams/forge-workflow.drawio) → [extension privacy policy](https://zebra-techdocs-practicum.vercel.app/document-reader/privacy-policy.html).
 
 ## Archived materials
