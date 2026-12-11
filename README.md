@@ -2,7 +2,7 @@
 
 **Fix the obstacles that recur. Use the existing guide when it already answers the question.**
 
-[Read the online report](https://1235357.github.io/zebra-public-site-archive/) · [Explore the 54 cases](https://1235357.github.io/zebra-public-site-archive/cases.html) · [Try the optional extension](https://1235357.github.io/zebra-public-site-archive/extension.html)
+[Read the online report](https://1235357.github.io/zebra-public-site-archive/) · [Explore the 54 cases](https://1235357.github.io/zebra-public-site-archive/cases.html) · [Plugin source repository](https://github.com/1235357/zebra-techdocs-research-harness) · [Try the optional extension](https://1235357.github.io/zebra-public-site-archive/extension.html)
 
 <p align="center"><img src="docs/figures/case-patterns.svg" width="840" alt="Fifty-four public cases organized into four recurring themes, split by editorial decision"></p>
 
@@ -15,10 +15,10 @@ Zebra asked what would help developers get an answer before posting, and what su
 | Name the release or platform that the steps apply to | [SDK edition vs. NuGet package version](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-87952b19266547c4) |
 | Link the next relevant step where it is needed | [Enterprise Home Screen link removal](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-00924fd080651624) |
 
-The case reader ties each decision to the forum question and the official guide. All 54 cases include highlighted images of both sources, plus links to the original pages. Editorial decisions are not a model benchmark, product defect rate, or proof of fewer support requests.
+The case reader ties each decision to the forum question and the official guide. All 54 cases include two source views and links to the original pages. The wider views show the forum question and neighboring guide text, not only isolated sentences. Editorial decisions are not a model benchmark, product defect rate, or proof of fewer support requests.
 
 ## Repository map
 
 - [Online report and figures](docs/): the source served from `main /docs`. Draw.io files, vector exports, and PDF are together.
 - [Pattern assignments](docs/pattern-index.json) and [source-image provenance](docs/evidence-sources.json): case IDs, source URLs, and capture hashes.
-- [Extension evaluation](plugin/): frozen package, screenshots, and setup. Installation is not required for the report.
+- [Extension source and setup](https://github.com/1235357/zebra-techdocs-research-harness): independent repository for the frozen browser extension and its documentation. Installation is not required for the report. [Read the guide on this same site](https://1235357.github.io/zebra-public-site-archive/extension.html).
