@@ -1,34 +1,26 @@
-# TechDocs Guide: try the browser prototype
+# TechDocs Research Harness
 
-[Customer findings](../Zebra_Findings_Decision_Brief.pdf) · [Method and evaluation](../METHOD.md) · [Project site](https://zebra-techdocs-practicum.vercel.app/)
+Review a public Zebra developer question against the right TechDocs release. Follow one case from the question to the cited passage, then export a reviewable draft.
 
-The browser console helps you review a public Zebra developer question against the applicable TechDocs. You can follow progress, inspect a source passage and export the result for someone else to review. You do not need to install it to read the findings.
+[Read the research report online](https://1235357.github.io/zebra-public-site-archive/) · [Project evidence and report source](https://github.com/1235357/zebra-public-site-archive)
 
-## Get the build
+[Extension guide on the project site](https://1235357.github.io/zebra-public-site-archive/extension.html)
 
-- [Download v0.56.0 for manual evaluation](techdocs-research-harness-v0.56.0-cws.zip) · [SHA-256](../CUSTOMER_SHA256SUMS).
-- [Chrome Web Store listing](https://chromewebstore.google.com/detail/techdocs-research-harness/fkjggallnfglobmgnmcjhhpbabpcdnbp). The team reports that store review is pending. Review and publishing take time; store installation has not been independently confirmed.
+## What you can do
 
-This is the frozen v0.56.0 evaluation build. The optional demo does not constitute customer acceptance or an approved Zebra deployment.
+<table>
+<tr><th scope="col">Start a review</th><th scope="col">Check the evidence</th></tr>
+<tr><td><img src="screenshots/console.png" alt="Chrome console with quick-start and configuration controls"></td><td><img src="screenshots/citation.png" alt="Evidence view with the cited Zebra TechDocs passage"></td></tr>
+<tr><td>Choose a public forum question and configure an approved model.</td><td>Open the source next to the draft and check the product, edition and wording.</td></tr>
+</table>
 
-## Start with one question
+These captures show the v0.56.0 interface. The second uses a previously recorded case, not a live run.
 
-1. On Chrome 120 or later, use a separate test profile if your organization allows manual extensions. Unzip the download. On `chrome://extensions` enable **Developer mode**, select **Load unpacked**, and select the folder containing `manifest.json`. Do not bypass your organization’s browser settings.
-2. Open **TechDocs Guide**. For more room choose **Open Full Tab**. In **Quick Start**, load a sample corpus or expand **Customize Goal, URLs, Product Scope & Budget** and enter one public Zebra forum topic. Include its official TechDocs URL if the version is known.
-3. Choose Gemini or OpenAI, supply your authorized session key and select **Probe /v1/models**. The probe checks the model connection only. Read the public-data notice before granting any access. Do not enter customer-internal or private information.
-4. Select **Launch 9-Role Multi-Agent Research**. Keep the console open while it runs. Use **Pause** and **Resume** as needed. Review any interruption message before retrying a model call.
-5. Open the case result and follow the source link. The version, cited text and open questions matter more than the headline recommendation. Use the export controls under results to save the report or case table, and review it before sharing.
+## Try one public case
 
-![The archived Chrome console before a research task starts](screenshots/console.png)
+1. [Download the v0.56.0 evaluation build](techdocs-research-harness-v0.56.0-cws.zip). Unzip it, open `chrome://extensions` in a test profile, enable **Developer mode**, then **Load unpacked** and pick the folder containing `manifest.json`. Follow your organization's browser policy.
+2. Open **TechDocs Guide** and select **Open Full Tab**. Use the sample under **Quick Start**, or provide a public Zebra forum URL and the official guide when known.
+3. Select your approved provider and run **Probe /v1/models**. Read the public-data notice, then start the review. Keep the console open; use **Pause** and **Resume** if necessary.
+4. Open a cited passage and review the result. Export the report or case table. An output is a draft, not a verified device fix.
 
-*Archived v0.56.0 console screenshot. It shows the interface, not a live run.*
-
-![The citation inspector showing the original TechDocs passage and link](screenshots/citation.png)
-
-*Archived screenshot after loading a previously recorded case. The highlighted passage is evidence for review, not a device test.*
-
-## If you get stuck
-
-**Start is unavailable:** check that you selected public sources, configured a model and agreed to the public-data notice. **Wrong or missing version:** record the uncertainty and avoid passing along a draft as a confirmed answer. **Cost:** no separate database is required; the browser stores the workspace, but model use, upkeep and review still cost time or money.
-
-If you can’t run the extension, you can still read the [complete findings brief](../Zebra_Findings_Decision_Brief.pdf), [the evidence appendix](../Zebra_Writer_Check_Evidence_20261211.md) and the [previously recorded 56-second demo](../FORGE_Actual_Browser_Demo_56s.mp4). The recording does not show a new live call.
+[Chrome Web Store listing](https://chromewebstore.google.com/detail/techdocs-research-harness/fkjggallnfglobmgnmcjhhpbabpcdnbp): the team reports review is pending; store installation was not independently confirmed. The evaluation build does not need a separate database. New runs need model access; upkeep and human review still take resources. Use public inputs only.
