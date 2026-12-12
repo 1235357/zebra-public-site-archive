@@ -1,9 +1,10 @@
 function openLinkedCase() {
   const id = location.hash.slice(1);
-  if (!/^(?:NEW|BODY)-[a-f0-9]{10}$/.test(id)) return;
+  if (!/^(?:NEW|BODY|targeted-BODY)-[a-f0-9]{10}$/.test(id)) return;
   const caseCard = document.getElementById(id);
-  if (!caseCard?.matches('.case-record')) return;
-  const details = caseCard.querySelector('details');
+  if (!caseCard) return;
+  const details = caseCard.matches('details') ? caseCard : caseCard.querySelector('details');
+  if (!details) return;
   details.open = true;
   details.querySelector('summary').focus({preventScroll: true});
   caseCard.scrollIntoView();
@@ -36,8 +37,8 @@ if (finder) {
   };
   function show() {
     const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    const matches = records.filter(r => r.sample === sample.value &&
-      (!decision.value || r.decision === decision.value) && terms.every(word => r.indexed.includes(word)));
+    const matches = records.filter(r => (sample.value === 'all' || r.sample === sample.value) &&
+      (decision.value ? r.decision === decision.value : r.decision !== 'screened') && terms.every(word => r.indexed.includes(word)));
     const cards = matches.slice(0, shown).map(r => {
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -45,20 +46,29 @@ if (finder) {
       a.href = '#' + r.id;
       a.textContent = r.title;
       tag.dataset.outcome = r.decision;
-      tag.textContent = outcome[r.decision];
+      tag.textContent = outcome[r.decision] + ' · ' + (r.sample === 'opening' ? 'Opening post' : 'Title');
       li.append(a, tag);
       return li;
     });
     list.replaceChildren(...cards);
     list.hidden = !matches.length;
-    count.textContent = matches.length === 0 ? 'No matching records in this sample. Try fewer words or clear the decision filter.'
-      : 'Showing ' + cards.length + ' of ' + matches.length + ' matching records in this sample.';
+    count.textContent = matches.length === 0 ? 'No matching cases. Try fewer words, choose both samples, or change the decision filter.'
+      : 'Showing ' + cards.length + ' of ' + matches.length + ' matching cases.';
     more.hidden = matches.length <= shown;
   }
   const opts = new URLSearchParams(location.search);
   if ([...sample.options].some(o => o.value === opts.get('sample'))) sample.value = opts.get('sample');
   if ([...decision.options].some(o => o.value === opts.get('decision'))) decision.value = opts.get('decision');
-  for (const el of [sample, decision]) el.addEventListener('change', () => { shown = 8; show(); });
+  for (const el of [sample, decision]) el.addEventListener('change', () => {
+    const url = new URL(location.href);
+    for (const [key, field] of [['sample', sample], ['decision', decision]]) {
+      if (field.value && field.value !== 'all') url.searchParams.set(key, field.value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(null, '', url);
+    shown = 8;
+    show();
+  });
   search.addEventListener('input', () => { shown = 8; show(); });
   more.addEventListener('click', () => {
     const previous = list.children.length;
