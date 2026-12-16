@@ -3,14 +3,27 @@ const select=document.querySelector('#case-disposition');
 const pattern=document.querySelector('#case-pattern');
 const count=document.querySelector('#case-count');
 const cases=[...document.querySelectorAll('.case-register > li')];
+const stopWords=new Set(['a','an','the','i','my','we','do','does','did','how','what','why','can','could','is','are','from','in','on','of','to','for','with','when','after','and','or']);
+const aliases={ehs:'enterprise home screen',delete:'remove',deleted:'remove',removing:'remove',removed:'remove',shortcut:'link',shortcuts:'link',links:'link',built:'default',builtin:'default'};
+function words(value){
+  return value.toLocaleLowerCase().replace(/built[- ]in/g,'builtin').match(/[a-z0-9]+/g)||[];
+}
+function terms(value){
+  return words(value).filter(word=>!stopWords.has(word)).map(word=>aliases[word]||word);
+}
+function matches(item,searchTerms){
+  if(!searchTerms.length)return true;
+  const content=words(item.textContent).join(' ');
+  return searchTerms.every(term=>content.includes(term));
+}
 function update(){
-  const term=query.value.trim().toLocaleLowerCase();
+  const searchTerms=terms(query.value);
   let n=0;
   for(const item of cases){
-    item.hidden=Boolean(select.value && select.value!==item.dataset.disposition) || Boolean(pattern.value && pattern.value!==item.dataset.pattern) || !item.textContent.toLocaleLowerCase().includes(term);
+    item.hidden=Boolean(select.value && select.value!==item.dataset.disposition) || Boolean(pattern.value && pattern.value!==item.dataset.pattern) || !matches(item,searchTerms);
     if(!item.hidden)n++;
   }
-  count.textContent=n+' of '+cases.length+' cases shown'+(pattern.value?' · '+pattern.selectedOptions[0].textContent:'')+(select.value?' · '+select.selectedOptions[0].textContent:'');
+  count.textContent=n+' of '+cases.length+' cases shown'+(pattern.value?' · '+pattern.selectedOptions[0].textContent:'')+(select.value?' · '+select.selectedOptions[0].textContent:'')+(n===0?' · No match. Try a product name or a shorter phrase, or clear the filters.':'');
 }
 function reveal(){
   const id=location.hash.slice(1);
