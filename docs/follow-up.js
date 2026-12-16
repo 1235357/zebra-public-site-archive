@@ -22,13 +22,27 @@ if (finder) {
   const list = finder.querySelector('ol');
   const more = finder.querySelector('#support-more');
   let shown = 8;
-  const records = Array.from(document.querySelectorAll('.case-register > li[data-review]'), row => ({
+  const broadRecords = Array.from(document.querySelectorAll('.case-register > li[data-review]'), row => ({
     id: row.id,
     sample: row.dataset.review,
     decision: row.dataset.outcome,
     title: row.querySelector('summary strong')?.textContent.trim() ?? row.querySelector('summary').textContent.trim(),
     indexed: row.textContent.toLocaleLowerCase(),
   }));
+  const targetedRecords = Array.from(document.querySelectorAll('section[aria-labelledby="targeted-eb-ehs"] > details[id]'), row => {
+    const summary = row.querySelector('summary').textContent.trim();
+    const decision = summary.endsWith(': Partly answer now') ? 'scoped'
+      : summary.endsWith(': Ask for a missing detail') ? 'clarify'
+      : summary.endsWith(': Outside scope') ? 'screened' : 'hold';
+    return {
+      id: row.id,
+      sample: 'targeted',
+      decision,
+      title: summary.replace(/: (Partly answer now|Ask for a missing detail|Hold for evidence|Outside scope)$/, ''),
+      indexed: row.textContent.toLocaleLowerCase(),
+    };
+  });
+  const records = [...broadRecords, ...targetedRecords];
   const outcome = {
     scoped: 'Answer a specific part',
     clarify: 'Ask for a missing fact',
@@ -46,7 +60,7 @@ if (finder) {
       a.href = '#' + r.id;
       a.textContent = r.title;
       tag.dataset.outcome = r.decision;
-      tag.textContent = outcome[r.decision] + ' · ' + (r.sample === 'opening' ? 'Opening post' : 'Title');
+      tag.textContent = outcome[r.decision] + ' · ' + (r.sample === 'targeted' ? 'Targeted follow-up' : r.sample === 'opening' ? 'Opening post' : 'Title');
       li.append(a, tag);
       return li;
     });
