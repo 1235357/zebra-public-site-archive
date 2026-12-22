@@ -11,47 +11,66 @@
   if (!query || !select || !pattern || !count || !filterBar || !cases.length) return;
 
   const stopWords = new Set([
-    "a", "an", "the", "i", "my", "we", "do", "does", "did", "how", "what", "why",
-    "can", "could", "is", "are", "from", "in", "on", "of", "to", "for", "with",
-    "when", "after", "and", "or",
+    "a", "an", "the", "i", "my", "we", "you", "do", "does", "did", "how", "what", "why",
+    "can", "could", "should", "would", "is", "are", "was", "were", "be", "been", "from",
+    "in", "on", "of", "to", "for", "with", "when", "after", "before", "and", "or", "but",
+    "not", "no", "it", "this", "that", "there", "here", "our", "their", "using", "use",
+    "help", "won", "vs",
   ]);
   const aliases = {
     ehs: "enterprise home screen",
-    delete: "remove",
-    deleted: "remove",
-    removing: "remove",
-    removed: "remove",
+    eb: "enterprise browser",
+    dw: "datawedge",
+    delete: "remov",
+    deleted: "remov",
+    remove: "remov",
+    removal: "remov",
+    removing: "remov",
+    removed: "remov",
     shortcut: "link",
     shortcuts: "link",
     links: "link",
     built: "default",
     builtin: "default",
+    wifi: "wi-fi",
+    wlan: "wi-fi",
+    scan: "scanner",
+    scanning: "scanner",
   };
 
-  function words(value) {
+  function normalizeText(value) {
     return String(value || "")
       .toLocaleLowerCase()
-      .replace(/built[- ]in/g, "builtin")
-      .match(/[a-z0-9]+/g) || [];
+      .replace(/[_\u2010-\u2015\u2212]/g, "-")
+      .replace(/built[- ]in/g, "builtin");
+  }
+
+  function words(value) {
+    return normalizeText(value).match(/[a-z0-9][a-z0-9.-]*/g) || [];
   }
 
   function terms(value) {
-    return words(value)
-      .filter((word) => !stopWords.has(word))
+    const raw = words(value);
+    const meaningful = raw
+      .filter((word) => word.length >= 2 && !stopWords.has(word))
       .map((word) => aliases[word] || word);
+    return meaningful.length ? meaningful : raw.filter((w) => w.length >= 2);
   }
 
-  const indexed = cases.map((item) => ({
-    item,
-    id: item.id || "",
-    details: item.querySelector("details"),
-    content: words(item.id + " " + item.textContent).join(" "),
-  }));
+  const indexed = cases.map((item) => {
+    const links = Array.from(item.querySelectorAll('a[href^="https://"]'), (a) => a.href).join(" ");
+    const urlVersions = links.replace(/\/(\d+)-(\d+)\//g, " $1.$2 $1-$2 ");
+    return {
+      item,
+      id: item.id || "",
+      details: item.querySelector("details"),
+      content: normalizeText(item.id + " " + item.textContent + " " + links + " " + urlVersions),
+    };
+  });
 
-  function matches(entry, searchTerms, minHits) {
-    if (!searchTerms.length) return true;
-    const hits = searchTerms.filter((term) => entry.content.includes(term)).length;
-    return hits >= minHits;
+  function countHits(entry, searchTerms) {
+    if (!searchTerms.length) return 0;
+    return searchTerms.filter((term) => entry.content.includes(term)).length;
   }
 
   // Pure-DOM real-time SVG generator for per-case comprehension (strict CSP safe)
@@ -236,24 +255,29 @@
   function update() {
     const searchTerms = terms(query.value);
     const isLongQuestion = searchTerms.length >= 4;
+    const scored = indexed.map((entry) => {
+      const dispOk = !select.value || select.value === entry.item.dataset.disposition;
+      const patOk = !pattern.value || pattern.value === entry.item.dataset.pattern;
+      const hits = countHits(entry, searchTerms);
+      return { entry, dispOk, patOk, hits };
+    });
+
+    let maxHits = 0;
+    scored.forEach((s) => {
+      if (s.dispOk && s.patOk && s.hits > maxHits) maxHits = s.hits;
+    });
+
     let minHits = searchTerms.length;
     if (isLongQuestion) {
-      const has2 = indexed.some(
-        (entry) =>
-          (!select.value || select.value === entry.item.dataset.disposition) &&
-          (!pattern.value || pattern.value === entry.item.dataset.pattern) &&
-          matches(entry, searchTerms, 2)
-      );
-      minHits = has2 ? 2 : 1;
+      minHits = maxHits >= 3 ? Math.max(2, maxHits - 1) : maxHits >= 2 ? 2 : 1;
     }
+
     const visibleEntries = [];
-    for (const entry of indexed) {
-      const hidden =
-        Boolean(select.value && select.value !== entry.item.dataset.disposition) ||
-        Boolean(pattern.value && pattern.value !== entry.item.dataset.pattern) ||
-        !matches(entry, searchTerms, minHits);
-      entry.item.hidden = hidden;
-      if (!hidden) visibleEntries.push(entry);
+    for (const s of scored) {
+      const queryOk = !searchTerms.length || s.hits >= minHits;
+      const hidden = !(s.dispOk && s.patOk && queryOk);
+      s.entry.item.hidden = hidden;
+      if (!hidden) visibleEntries.push(s.entry);
     }
     const n = visibleEntries.length;
     count.textContent =
