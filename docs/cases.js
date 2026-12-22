@@ -171,6 +171,11 @@
   function downloadSvg(svgNode, filename) {
     const clone = svgNode.cloneNode(true);
     clone.setAttribute("xmlns", SVG_NS);
+    const vb = (clone.getAttribute("viewBox") || "").trim().split(/\s+/);
+    if (vb.length === 4 && !clone.hasAttribute("width")) {
+      clone.setAttribute("width", vb[2]);
+      clone.setAttribute("height", vb[3]);
+    }
     const data = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
     const blob = new Blob([data], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
