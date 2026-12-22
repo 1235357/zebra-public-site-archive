@@ -242,6 +242,38 @@
   shareBtn.textContent = "Copy view link";
   filterBar.appendChild(shareBtn);
 
+  const tryRow = document.createElement("div");
+  tryRow.className = "case-try-row";
+  const tryLbl = document.createElement("span");
+  tryLbl.className = "case-try-label";
+  tryLbl.textContent = "Try:";
+  tryRow.appendChild(tryLbl);
+  [
+    { label: "Target URI upload", q: "Target URI upload" },
+    { label: "EHS 2.8 remove link", q: "EHS 2.8 link removal" },
+    { label: "TC21 Wi-Fi MAC", q: "TC21 Android 10 OEMinfo serial works wifi mac" },
+  ].forEach((ex) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "case-try-link";
+    btn.textContent = ex.label;
+    btn.addEventListener("click", () => {
+      select.value = "";
+      pattern.value = "";
+      query.value = ex.q;
+      update();
+      const firstVis = indexed.find((e) => !e.item.hidden);
+      if (firstVis && firstVis.details) {
+        firstVis.details.open = true;
+        updateExpandButton(indexed.filter((e) => !e.item.hidden));
+        firstVis.item.scrollIntoView({ block: "nearest" });
+      }
+      try { history.replaceState(null, "", buildViewUrl()); } catch {}
+    });
+    tryRow.appendChild(btn);
+  });
+  filterBar.appendChild(tryRow);
+
   function updateExpandButton(visibleEntries) {
     const openCount = visibleEntries.filter((e) => e.details && e.details.open).length;
     const allOpen = visibleEntries.length > 0 && openCount === visibleEntries.length;
