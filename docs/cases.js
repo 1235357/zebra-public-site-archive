@@ -48,9 +48,106 @@
     content: words(item.id + " " + item.textContent).join(" "),
   }));
 
-  function matches(entry, searchTerms) {
+  function matches(entry, searchTerms, minHits) {
     if (!searchTerms.length) return true;
-    return searchTerms.every((term) => entry.content.includes(term));
+    const hits = searchTerms.filter((term) => entry.content.includes(term)).length;
+    return hits >= minHits;
+  }
+
+  // Pure-DOM real-time SVG generator for per-case comprehension (strict CSP safe)
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+      });
+    }
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function wrapLines(str, maxChars, maxLines) {
+    const ws = String(str || "").replace(/\s+/g, " ").trim().split(" ");
+    const lines = [];
+    let cur = "";
+    for (const w of ws) {
+      const next = cur ? cur + " " + w : w;
+      if (next.length <= maxChars) {
+        cur = next;
+      } else {
+        if (cur) lines.push(cur);
+        cur = w.length > maxChars ? w.slice(0, maxChars - 1) + "\u2026" : w;
+        if (lines.length >= maxLines - 1) break;
+      }
+    }
+    if (cur && lines.length < maxLines) lines.push(cur);
+    if (lines.length === maxLines && ws.join(" ").length > lines.join(" ").length + 4) {
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/\.*$/, "") + "\u2026";
+    }
+    return lines.length ? lines : ["\u2014"];
+  }
+
+  function buildCaseSvg(entryId, heading, state, disposition, question, verdict) {
+    const palette =
+      disposition === "edit"
+        ? { badge: "#B42318", badgeBg: "#FEF3F2", border: "#B54708", bg: "#FFFAEB", actionBorder: "#155EEF", actionBg: "#EFF4FF", arrow: "#B42318", tag: "REVIEW EDIT" }
+        : disposition === "keep"
+        ? { badge: "#067647", badgeBg: "#ECFDF3", border: "#067647", bg: "#ECFDF3", actionBorder: "#067647", actionBg: "#F6FEF9", arrow: "#067647", tag: "EXISTING GUIDE" }
+        : disposition === "hold"
+        ? { badge: "#B54708", badgeBg: "#FFFAEB", border: "#B54708", bg: "#FFFAEB", actionBorder: "#475467", actionBg: "#F9FAFB", arrow: "#B54708", tag: "VERIFY FIRST" }
+        : { badge: "#5925DC", badgeBg: "#F4F3FF", border: "#5925DC", bg: "#F4F3FF", actionBorder: "#5925DC", actionBg: "#F9F8FF", arrow: "#5925DC", tag: "DRAFT FIX" };
+
+    const svg = svgEl("svg", {
+      viewBox: "0 0 760 228",
+      class: "case-live-svg",
+      role: "img",
+      "aria-label": "Visual summary diagram for " + entryId + ": " + heading,
+    });
+    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 760, height: 228, rx: 8, fill: "#FFFFFF", stroke: "#D0D5DD" }));
+    svg.appendChild(svgEl("rect", { x: 1, y: 1, width: 758, height: 34, rx: 7, fill: "#F8FAFC" }));
+    svg.appendChild(svgEl("text", { x: 16, y: 22, fill: "#101828", "font-size": 12, "font-weight": 700, "font-family": "system-ui, sans-serif" }, entryId + " \u00b7 " + heading.slice(0, 58)));
+    svg.appendChild(svgEl("text", { x: 744, y: 22, fill: palette.badge, "font-size": 11, "font-weight": 700, "text-anchor": "end", "font-family": "system-ui, sans-serif" }, state.slice(0, 34)));
+
+    // Left box: Developer question
+    svg.appendChild(svgEl("rect", { x: 18, y: 50, width: 300, height: 124, rx: 6, fill: palette.bg, stroke: palette.border, "stroke-width": 1.4 }));
+    svg.appendChild(svgEl("text", { x: 30, y: 70, fill: palette.border, "font-size": 10.5, "font-weight": 700, "font-family": "system-ui, sans-serif" }, "1. DEVELOPER QUESTION"));
+    wrapLines(question, 40, 5).forEach((line, idx) => {
+      svg.appendChild(svgEl("text", { x: 30, y: 90 + idx * 16, fill: "#1D2939", "font-size": 11.5, "font-family": "system-ui, sans-serif" }, line));
+    });
+
+    // Center arrow + badge
+    svg.appendChild(svgEl("line", { x1: 318, y1: 112, x2: 438, y2: 112, stroke: palette.arrow, "stroke-width": 1.8, "stroke-dasharray": "4 3" }));
+    svg.appendChild(svgEl("polygon", { points: "438,112 430,107 430,117", fill: palette.arrow }));
+    svg.appendChild(svgEl("rect", { x: 332, y: 99, width: 92, height: 26, rx: 4, fill: "#FFFFFF", stroke: palette.arrow, "stroke-width": 1.2 }));
+    svg.appendChild(svgEl("text", { x: 378, y: 116, fill: palette.arrow, "font-size": 10, "font-weight": 700, "text-anchor": "middle", "font-family": "system-ui, sans-serif" }, palette.tag));
+
+    // Right box: Review decision & next step
+    svg.appendChild(svgEl("rect", { x: 442, y: 50, width: 300, height: 124, rx: 6, fill: palette.actionBg, stroke: palette.actionBorder, "stroke-width": 1.4 }));
+    svg.appendChild(svgEl("text", { x: 454, y: 70, fill: palette.actionBorder, "font-size": 10.5, "font-weight": 700, "font-family": "system-ui, sans-serif" }, "2. DECISION & NEXT STEP"));
+    wrapLines(verdict || state, 40, 5).forEach((line, idx) => {
+      svg.appendChild(svgEl("text", { x: 454, y: 90 + idx * 16, fill: "#1D2939", "font-size": 11.5, "font-family": "system-ui, sans-serif" }, line));
+    });
+
+    // Footer bar
+    svg.appendChild(svgEl("rect", { x: 18, y: 186, width: 724, height: 28, rx: 4, fill: "#F9FAFB", stroke: "#E4E7EC" }));
+    svg.appendChild(svgEl("text", { x: 30, y: 204, fill: "#475467", "font-size": 10.5, "font-family": "system-ui, sans-serif" }, "Generated locally in browser from archived forum + TechDocs record (" + entryId + ") \u00b7 Editorial review only."));
+    return svg;
+  }
+
+  function downloadSvg(svgNode, filename) {
+    const clone = svgNode.cloneNode(true);
+    clone.setAttribute("xmlns", SVG_NS);
+    const data = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    const blob = new Blob([data], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   // Opt-in local audio brief (Web Speech API, zero network)
@@ -120,12 +217,23 @@
 
   function update() {
     const searchTerms = terms(query.value);
+    const isLongQuestion = searchTerms.length >= 4;
+    let minHits = searchTerms.length;
+    if (isLongQuestion) {
+      const has2 = indexed.some(
+        (entry) =>
+          (!select.value || select.value === entry.item.dataset.disposition) &&
+          (!pattern.value || pattern.value === entry.item.dataset.pattern) &&
+          matches(entry, searchTerms, 2)
+      );
+      minHits = has2 ? 2 : 1;
+    }
     const visibleEntries = [];
     for (const entry of indexed) {
       const hidden =
         Boolean(select.value && select.value !== entry.item.dataset.disposition) ||
         Boolean(pattern.value && pattern.value !== entry.item.dataset.pattern) ||
-        !matches(entry, searchTerms);
+        !matches(entry, searchTerms, minHits);
       entry.item.hidden = hidden;
       if (!hidden) visibleEntries.push(entry);
     }
@@ -137,6 +245,7 @@
       " cases shown" +
       (pattern.value ? " \u00b7 " + pattern.selectedOptions[0].textContent : "") +
       (select.value ? " \u00b7 " + select.selectedOptions[0].textContent : "") +
+      (isLongQuestion && n > 0 ? " \u00b7 Matched to pasted question" : "") +
       (n === 0 ? " \u00b7 No match. Try a product name or a shorter phrase, or clear the filters." : "");
 
     decisionLinks.forEach((link) => {
@@ -209,6 +318,42 @@
       .slice(1)
       .map((p) => p.textContent.trim())
       .join(" ");
+
+    const diagBtn = document.createElement("button");
+    diagBtn.type = "button";
+    diagBtn.className = "case-diagram-btn";
+    diagBtn.textContent = "Diagram";
+    diagBtn.setAttribute("aria-expanded", "false");
+    let diagDrawer = null;
+    diagBtn.addEventListener("click", () => {
+      if (!diagDrawer) {
+        diagDrawer = document.createElement("div");
+        diagDrawer.className = "case-diagram-drawer";
+        const head = document.createElement("div");
+        head.className = "case-diagram-head";
+        const label = document.createElement("strong");
+        label.textContent = "Live summary diagram";
+        const svg = buildCaseSvg(entry.id, heading, state, entry.item.dataset.disposition || "", question, verdict);
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "case-diagram-btn";
+        dlBtn.textContent = "Download SVG";
+        dlBtn.addEventListener("click", () => downloadSvg(svg, entry.id.toLowerCase() + "-summary.svg"));
+        head.append(label, dlBtn);
+        diagDrawer.append(head, svg);
+        linksBar.before(diagDrawer);
+        diagBtn.textContent = "Hide diagram";
+        diagBtn.setAttribute("aria-expanded", "true");
+        diagBtn.classList.add("is-open");
+      } else {
+        const opening = diagDrawer.hidden;
+        diagDrawer.hidden = !opening;
+        diagBtn.textContent = opening ? "Hide diagram" : "Diagram";
+        diagBtn.setAttribute("aria-expanded", String(opening));
+        diagBtn.classList.toggle("is-open", opening);
+      }
+    });
+    linksBar.appendChild(diagBtn);
 
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
