@@ -57,11 +57,13 @@
     return meaningful.length ? meaningful : raw.filter((w) => w.length >= 2);
   }
 
-  const indexed = cases.map((item) => {
+  const listEl = cases[0]?.parentElement || null;
+  const indexed = cases.map((item, origIdx) => {
     const links = Array.from(item.querySelectorAll('a[href^="https://"]'), (a) => a.href).join(" ");
-    const urlVersions = links.replace(/\/(\d+)-(\d+)\//g, " $1.$2 $1-$2 ");
+    const urlVersions = links.replace(/\/(\d+)-(\d+)\//g, " $1.$2 $1-$2 ").replace(/wifimac/gi, "wi-fi mac").replace(/sdcard/gi, "sd card");
     return {
       item,
+      origIdx,
       id: item.id || "",
       details: item.querySelector("details"),
       content: normalizeText(item.id + " " + item.textContent + " " + links + " " + urlVersions),
@@ -262,7 +264,9 @@
       pattern.value = "";
       query.value = ex.q;
       update();
-      const firstVis = indexed.find((e) => !e.item.hidden);
+      const firstVis = indexed
+        .filter((e) => !e.item.hidden)
+        .sort((a, b) => (listEl ? Array.prototype.indexOf.call(listEl.children, a.item) - Array.prototype.indexOf.call(listEl.children, b.item) : 0))[0];
       if (firstVis && firstVis.details) {
         firstVis.details.open = true;
         updateExpandButton(indexed.filter((e) => !e.item.hidden));
@@ -301,11 +305,16 @@
 
     let minHits = searchTerms.length;
     if (isLongQuestion) {
-      minHits = maxHits >= 3 ? Math.max(2, maxHits - 1) : maxHits >= 2 ? 2 : 1;
+      minHits = maxHits >= 3 ? Math.max(2, maxHits - 1) : 2;
     }
 
+    const ordered = searchTerms.length
+      ? scored.slice().sort((a, b) => (b.hits - a.hits) || (a.entry.origIdx - b.entry.origIdx))
+      : scored.slice().sort((a, b) => a.entry.origIdx - b.entry.origIdx);
+
     const visibleEntries = [];
-    for (const s of scored) {
+    for (const s of ordered) {
+      if (listEl) listEl.appendChild(s.entry.item);
       const queryOk = !searchTerms.length || s.hits >= minHits;
       const hidden = !(s.dispOk && s.patOk && queryOk);
       s.entry.item.hidden = hidden;
