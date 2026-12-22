@@ -198,12 +198,18 @@
   window.addEventListener("hashchange", stopAudio);
   window.addEventListener("beforeunload", stopAudio);
 
-  // Expand / Collapse visible toggle
+  // Expand / Collapse visible toggle + Copy view link
   const expandBtn = document.createElement("button");
   expandBtn.type = "button";
   expandBtn.className = "case-expand-toggle";
   expandBtn.textContent = "Expand visible";
   filterBar.appendChild(expandBtn);
+
+  const shareBtn = document.createElement("button");
+  shareBtn.type = "button";
+  shareBtn.className = "case-expand-toggle case-copy-note";
+  shareBtn.textContent = "Copy view link";
+  filterBar.appendChild(shareBtn);
 
   function updateExpandButton(visibleEntries) {
     const openCount = visibleEntries.filter((e) => e.details && e.details.open).length;
@@ -402,8 +408,11 @@
     updateExpandButton(visible);
   });
 
-  function updateFilter() {
+  function buildViewUrl() {
     const url = new URL(location.href);
+    const qVal = query.value.trim();
+    if (qVal) url.searchParams.set("q", qVal);
+    else url.searchParams.delete("q");
     for (const [k, field] of [
       ["pattern", pattern],
       ["decision", select],
@@ -411,8 +420,16 @@
       if (field.value) url.searchParams.set(k, field.value);
       else url.searchParams.delete(k);
     }
-    if (url.hash.startsWith("#ZF-")) url.hash = "#case-list";
-    history.replaceState(null, "", url);
+    if (!url.hash || url.hash.startsWith("#ZF-")) url.hash = "#case-list";
+    return url;
+  }
+
+  shareBtn.addEventListener("click", () => {
+    copyText(buildViewUrl().toString(), shareBtn, "Copy view link");
+  });
+
+  function updateFilter() {
+    history.replaceState(null, "", buildViewUrl());
     update();
   }
 
@@ -449,12 +466,17 @@
 
   filterBar.hidden = false;
   count.hidden = false;
-  query.addEventListener("input", update);
+  query.addEventListener("input", () => {
+    history.replaceState(null, "", buildViewUrl());
+    update();
+  });
   select.addEventListener("change", updateFilter);
   pattern.addEventListener("change", updateFilter);
   window.addEventListener("hashchange", reveal);
 
   const params = new URLSearchParams(location.search);
+  const initialQ = params.get("q");
+  if (initialQ) query.value = initialQ;
   for (const [k, field] of [
     ["pattern", pattern],
     ["decision", select],
