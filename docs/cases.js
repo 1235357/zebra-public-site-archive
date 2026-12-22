@@ -339,8 +339,10 @@
       .map((p) => p.textContent.trim())
       .filter(Boolean);
     const verdict = verdictParas.join(" ");
-    const nextStepText = (verdictParas[1] || verdictParas[0] || state)
-      .replace(/^(?:Proposed change \(not applied\)\.|What Zebra should do now\.|Next step:)\s*/i, "");
+    const rawNextStep = (verdictParas[1] || verdictParas[0] || state)
+      .replace(/^(?:Proposed change \(not applied\)\.|What Zebra should do now\.|Next step:)\s*/i, "")
+      .trim();
+    const nextStepText = rawNextStep ? rawNextStep.charAt(0).toUpperCase() + rawNextStep.slice(1) : state;
 
     const quickBar = document.createElement("div");
     quickBar.className = "case-quick-bar";
