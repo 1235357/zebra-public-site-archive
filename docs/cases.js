@@ -68,22 +68,34 @@
   }
 
   function wrapLines(str, maxChars, maxLines) {
-    const ws = String(str || "").replace(/\s+/g, " ").trim().split(" ");
+    const ws = String(str || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
     const lines = [];
     let cur = "";
-    for (const w of ws) {
+    let truncated = false;
+    for (let i = 0; i < ws.length; i++) {
+      const w = ws[i];
       const next = cur ? cur + " " + w : w;
-      if (next.length <= maxChars) {
+      if (next.length <= maxChars || !cur) {
         cur = next;
       } else {
-        if (cur) lines.push(cur);
-        cur = w.length > maxChars ? w.slice(0, maxChars - 1) + "\u2026" : w;
-        if (lines.length >= maxLines - 1) break;
+        if (lines.length >= maxLines - 1) {
+          truncated = true;
+          break;
+        }
+        lines.push(cur);
+        cur = w;
       }
     }
     if (cur && lines.length < maxLines) lines.push(cur);
-    if (lines.length === maxLines && ws.join(" ").length > lines.join(" ").length + 4) {
-      lines[maxLines - 1] = lines[maxLines - 1].replace(/\.*$/, "") + "\u2026";
+    if (truncated && lines.length) {
+      let last = lines[lines.length - 1];
+      if (last.length > maxChars - 1) {
+        const cut = last.slice(0, maxChars - 1);
+        const sp = cut.lastIndexOf(" ");
+        last = sp > 8 ? cut.slice(0, sp) : cut;
+      }
+      last = last.replace(/[\s,.;:\-]+$/, "").replace(/\s+\b(?:the|a|an|of|to|for|with|and|or|in|on|at|by|is|are|that|this)$/i, "");
+      lines[lines.length - 1] = last + "\u2026";
     }
     return lines.length ? lines : ["\u2014"];
   }
@@ -122,9 +134,9 @@
     svg.appendChild(svgEl("rect", { x: 332, y: 99, width: 92, height: 26, rx: 4, fill: "#FFFFFF", stroke: palette.arrow, "stroke-width": 1.2 }));
     svg.appendChild(svgEl("text", { x: 378, y: 116, fill: palette.arrow, "font-size": 10, "font-weight": 700, "text-anchor": "middle", "font-family": "system-ui, sans-serif" }, palette.tag));
 
-    // Right box: Review decision & next step
+    // Right box: Recommended next step
     svg.appendChild(svgEl("rect", { x: 442, y: 50, width: 300, height: 124, rx: 6, fill: palette.actionBg, stroke: palette.actionBorder, "stroke-width": 1.4 }));
-    svg.appendChild(svgEl("text", { x: 454, y: 70, fill: palette.actionBorder, "font-size": 10.5, "font-weight": 700, "font-family": "system-ui, sans-serif" }, "2. DECISION & NEXT STEP"));
+    svg.appendChild(svgEl("text", { x: 454, y: 70, fill: palette.actionBorder, "font-size": 10.5, "font-weight": 700, "font-family": "system-ui, sans-serif" }, "2. RECOMMENDED NEXT STEP"));
     wrapLines(verdict || state, 40, 5).forEach((line, idx) => {
       svg.appendChild(svgEl("text", { x: 454, y: 90 + idx * 16, fill: "#1D2939", "font-size": 11.5, "font-family": "system-ui, sans-serif" }, line));
     });
@@ -322,10 +334,13 @@
     const heading = entry.item.querySelector(".case-heading")?.textContent?.trim() || entry.id;
     const state = entry.item.querySelector(".case-state")?.textContent?.trim() || "";
     const question = entry.item.querySelector(".case-question")?.textContent?.trim() || "";
-    const verdict = Array.from(entry.item.querySelectorAll(".case-verdict p"))
+    const verdictParas = Array.from(entry.item.querySelectorAll(".case-verdict p"))
       .slice(1)
       .map((p) => p.textContent.trim())
-      .join(" ");
+      .filter(Boolean);
+    const verdict = verdictParas.join(" ");
+    const nextStepText = (verdictParas[1] || verdictParas[0] || state)
+      .replace(/^(?:Proposed change \(not applied\)\.|What Zebra should do now\.|Next step:)\s*/i, "");
 
     const quickBar = document.createElement("div");
     quickBar.className = "case-quick-bar";
@@ -344,7 +359,7 @@
         head.className = "case-diagram-head";
         const label = document.createElement("strong");
         label.textContent = "Live summary diagram";
-        const svg = buildCaseSvg(entry.id, heading, state, entry.item.dataset.disposition || "", question, verdict);
+        const svg = buildCaseSvg(entry.id, heading, state, entry.item.dataset.disposition || "", question, nextStepText);
         const dlBtn = document.createElement("button");
         dlBtn.type = "button";
         dlBtn.className = "case-diagram-btn";
