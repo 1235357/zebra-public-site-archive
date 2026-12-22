@@ -313,10 +313,12 @@
     }
   }
 
-  // Inject Copy review note + optional Audio brief per case
+  // Inject a clean quick-action bar right below .case-verdict (above tall screenshots!)
   indexed.forEach((entry) => {
+    const verdictBox = entry.item.querySelector(".case-detail .case-verdict");
     const linksBar = entry.item.querySelector(".case-detail .links");
-    if (!linksBar) return;
+    const mountAnchor = verdictBox || linksBar;
+    if (!mountAnchor) return;
     const heading = entry.item.querySelector(".case-heading")?.textContent?.trim() || entry.id;
     const state = entry.item.querySelector(".case-state")?.textContent?.trim() || "";
     const question = entry.item.querySelector(".case-question")?.textContent?.trim() || "";
@@ -324,6 +326,9 @@
       .slice(1)
       .map((p) => p.textContent.trim())
       .join(" ");
+
+    const quickBar = document.createElement("div");
+    quickBar.className = "case-quick-bar";
 
     const diagBtn = document.createElement("button");
     diagBtn.type = "button";
@@ -347,7 +352,7 @@
         dlBtn.addEventListener("click", () => downloadSvg(svg, entry.id.toLowerCase() + "-summary.svg"));
         head.append(label, dlBtn);
         diagDrawer.append(head, svg);
-        linksBar.before(diagDrawer);
+        quickBar.after(diagDrawer);
         diagBtn.textContent = "Hide diagram";
         diagBtn.setAttribute("aria-expanded", "true");
         diagBtn.classList.add("is-open");
@@ -359,7 +364,7 @@
         diagBtn.classList.toggle("is-open", opening);
       }
     });
-    linksBar.appendChild(diagBtn);
+    quickBar.appendChild(diagBtn);
 
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
@@ -377,7 +382,7 @@
         .join("\n");
       copyText(note, copyBtn, "Copy review note");
     });
-    linksBar.appendChild(copyBtn);
+    quickBar.appendChild(copyBtn);
 
     if (speechOk) {
       const listenBtn = document.createElement("button");
@@ -389,8 +394,11 @@
         const spoken = heading + ". " + state + ". Question: " + question + (verdict ? " " + verdict : "");
         toggleAudio(entry.id, spoken, listenBtn);
       });
-      linksBar.appendChild(listenBtn);
+      quickBar.appendChild(listenBtn);
     }
+
+    if (verdictBox) verdictBox.after(quickBar);
+    else linksBar.before(quickBar);
 
     if (entry.details) {
       entry.details.addEventListener("toggle", () => {
