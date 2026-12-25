@@ -1,58 +1,56 @@
-# Zebra TechDocs Assistant (`v0.64.0`)
+# Zebra TechDocs Assistant (`v0.65.0`)
 
-Styled in **`晴纸 2.0` (`Sunlit Paper 2.0`) / `午夜墨 2.0` (`Midnight Ink 2.0`) / `Match System`** with 3 self-hosted offline variable fonts, explore a **plain-English 1:1 Google Swarm workbench (`Overview | Board | Members | Graph`)** with live **`Knowledge Universe`**, replay the **recorded live `v0.63.0-r4` autonomous Swarm run** with zero AI key required, try the built-in **6-Case Verified Sample Study**, launch instant checks from the calm status-hero `popup.html` popup, run **8 deterministic zero-key writer checks**, resize/scale any pane (`A−/A/A+`, Density, Collapse/Maximize, Reset Layout), and export 12-column CSV/Excel or a 2-page executive PDF brief.
+Styled in **unboxed `Sunlit Paper 2.0` / `Forest Ink` / `Midnight Ink`** with 3 self-hosted offline variable fonts, explore a **plain-English multi-pattern Swarm workbench (`Overview | Board | Members | Graph`)** with live **`Knowledge Universe`**, replay the **recorded 14-URL `v0.65.0` autonomous audit** (`12` evaluated, `2` skipped, `2` real independent patterns) with zero AI key required, try the built-in **6-Case Verified Sample Study**, launch instant checks from `popup.html`, run **8 deterministic zero-key writer checks**, and export a consolidated Markdown patch bundle, **14-column CSV/Excel**, or a **real 2-page Letter PDF executive brief**.
 
 [Read the research report online](https://1235357.github.io/zebra-public-site-archive/) · [Project evidence and report source](https://github.com/1235357/zebra-public-site-archive)
 
 [Extension guide on the project site](https://1235357.github.io/zebra-public-site-archive/extension.html)
 
-## What is new in `v0.64.0`
+## What is new in `v0.65.0`
 
-- **Canonical `晴纸 2.0` & `午夜墨 2.0` Editorial Paper Theme:** Variant A archival cotton paper palette with mineral printmaking accents, WCAG 1.4.11 `--line-ui` contrast (`>= 3.0:1`), `Match System` color scheme, 3 self-hosted offline `.woff2` variable fonts (`Newsreader`, `Atkinson Hyperlegible Next`, `Atkinson Hyperlegible Mono` + OFL licenses) under `font-src 'self'`, MV3 `_locales/en/messages.json` i18n, calm status-hero `popup.html`, and regenerated mineral icons (`0` external CDN requests).
-- **1:1 Native Google Swarm Mechanics & Honest Automated Checks:** Separates deterministic stages (`scout`, `docs`, `patterns`, `monitor`) as `Automated Check` tiles (`isAutomatedCheck: true`), adds `read_board{status:true}` / `read_board{channel:"*"}` / `swarm.channel{op:"list", topic}`, canonical 3-key `plan.json` + 4-key `swarm.json` + map-keyed `members.json` exports (with legacy array import compatibility), zero-token targeted stall watchdog, MV3-safe `Snapshot:` diff reel, and `linked_run_id` jump from `Swarm` into `Report & Replies`.
-- **Plain-English Client UX & Universal Resize Controls:** Dual-layer `Simple View` vs `Developer Log`, clean left `Conversation` (zero raw brief prompts), chat-bubble Member Drawer, default `Knowledge Universe` constellation in Swarm `Graph` + Overview strip, global `A−/A/A+`, Density, Collapse/Maximize, Reset Layout, `<=110px` mobile header + `Swarm | Chat` switcher, neutral `No AI Key` / `Gemini` / `OpenAI` Settings defaults, 4 scannable Report cards, and 12 plain-English spreadsheet columns + 2-page PDF executive brief.
-- **Exact-`61` Deterministic Store Packaging:** Bundles the 8 offline token/font/locale files (`53 -> 61` entries) byte-identically across Chrome Web Store Pure (`737,385` B) and Firefox `140+` MV3 (`737,468` B) packages with zero forbidden dev tokens.
+- **Unboxed `Sunlit Paper 2.0`, `Forest Ink` & `Midnight Ink` Editorial Craft:** Archival cotton paper light default (`Sunlit Paper 2.0`), companion `Forest Ink` (`#f8f9f5`/`#1d3b2a`), optional `Midnight Ink`, distinct horizontal hairlines vs WCAG 1.4.11 `--line-ui` interactive borders, 3 self-hosted offline `.woff2` variable fonts (`Newsreader`, `Atkinson Hyperlegible Next`, `Atkinson Hyperlegible Mono` + OFL licenses), compact `Display ▾` popover, `Filters` drawer, collapsible tool pills, and `360px` Side Panel / `380px` popup responsiveness.
+- **Real Cross-Case Pattern Synthesis & Honest `TIMED_OUT_RETRY`:** Separates `independentCaseCount` from `templateLineageSpread` (`2` independent patterns, `2 of 2 drafted` each, `0` template-lineage inflation), quarantines cross-page sibling bleed (`ADHOC-DW-LIVE-GETACTIVE` held as `Cross-Page Match Held`), separates `TIMED_OUT_RETRY` from `NEEDS_DEVICE_INFO` everywhere, persists `345` execution spans, and strips scraped lightbox chrome (`Click to enlarge; ESC to exit.`) cleanly from diffs and exports.
+- **Real 2-Page PDF Executive Brief, 14-Column Exports & Unique Slugs:** Generates a balanced 2-page `@page { size: letter }` PDF brief directly via `window.print()`, exports a consolidated Markdown patch bundle and 14-column CSV/Excel (adding `Live Status` and `Edit Tier`), and names downloads with unique `YYYY-MM-DD-<slug>-<id8>` slugs.
+- **Exact-`61` Deterministic Store Packaging & Verified Tests:** Chrome Web Store Pure (`846,733` B) and Firefox `140+` MV3 (`846,816` B) packages ship byte-identical offline assets with zero forbidden dev tokens. Verified by **`169/169` Node unit tests**, **`120/120` Portal JS tests**, and **`47/47` Python preservation tests**.
 
 <img src="../docs/figures/extension-review-flow.svg" width="840" alt="Provide a public question, inspect exact passages, then export or hold">
 
-## Honest recorded Swarm benchmark summary (`v0.63.0-r4`)
+## Honest recorded Swarm benchmark summary (`v0.65.0`)
 
-From a redacted live autonomous run on a single local open-weights model (live campus-node run, no dev tokens or private transcripts):
+From a redacted live autonomous audit on a single local open-weights model (no dev tokens or private transcripts):
 
 | Metric | Recorded Result |
 | --- | --- |
-| Cases adjudicated | **`9`** (`ADHOC-real-eb-btnbar1` version `"1.7"` honestly skipped as `ARCHIVE_EMPTY_STUB`) |
-| Members / blind verifier shards | `18` (`verifier-1`, `verifier-2`, `verifier-3`) |
-| Tasks / semantic threads | **`18` of `22` done** (`4` stopped) across `4` threads (`Intake & Linting`, `Case Audits`, `Blind Verification`, `Synthesis & Drafts`) |
-| Board posts / channels | **`116`** across `7` channels (`#main` 50, `#intake` 2, `#docs` 5, `#cases` 10, `#verify` 13, `#review` 35, `#patterns` 1) |
-| `@docs` 8-rule cached-HTML lint | **`20/20`** (`7H/2M/0L`) |
-| Decisions (`REVIEW` / `NO_CHANGE` / `UNRESOLVED`) | **`4` / `1` / `4`** |
-| Writer drafts | **`3` clean verified drafts + `1` quarantined** (`ADHOC-real-sn-filemgr` `ORIGINAL_EXCERPT_NOT_VERBATIM`) |
-| Coordinator / snapshots / wake stats | `coordinatorLlmCalls: 44` (cap `60`) · `liveSnapshotsCaptured: 638` · `wakeStats: 116/53/51/1/0/0/0` |
+| Public URLs queued / evaluated | **`14` queued: `12` evaluated, `2` skipped** (`AUTHOR_SOURCE_CHANGED_REVIEW_REQUIRED`) |
+| Members / blind verifier shards | **`20`** worker/check members (`21` total with coordinator: `16` LLM agents + `4` automated checks `scout`/`docs`/`patterns`/`monitor`, `3` blind verifier shards `verifier-1..3`) |
+| Tasks / semantic threads | **`19` of `19` done** across `4` threads (`Intake & Linting` 2/2, `Audits` 12/12, `Verification` 3/3, `Drafts & Patterns` 2/2) |
+| Board posts / channels | **`157`** across `7` channels (`#main` 66, `#intake` 2, `#docs` 9, `#cases` 13, `#verify` 22, `#review` 42, `#patterns` 3) |
+| Outcomes (`12` evaluated) | **`7` suggested doc fixes / `1` already clear (`EHS 2.8`) / `3` needing device or version details / `1` timed out (`TIMED_OUT_RETRY`)** |
+| Recurring patterns | **`2` independent cross-case patterns** (`Parameter / Extra Type Declaration Mismatch`: 2 cases, 2 of 2 drafted; `Action / Symbol Name Mismatch`: 2 cases, 2 of 2 drafted; **`0` template-lineage inflation**) |
+| Writer drafts | **`5` clean verified drafts + `2` held by quote checks** (`F-1eeea31c4ad0` `NO_OP_OR_NON_CONCRETE_EDIT`, `F-2f8448b6c8e2` `ORIGINAL_EXCERPT_NOT_VERBATIM`) |
+| Coordinator / spans / snapshots / wake stats | `coordinatorLlmCalls: 53` · `executionSpans: 345` · `liveSnapshotsCaptured: 751` · `wakeStats: 154/57/56/0/0/0/0` |
 | Cross-model status | **`isCrossModel: false`** (single local open-weights model) |
 
-**Limitations:** `isCrossModel: false` — this replay used a single local open-weights model (not yet a cross-model verification run). `ADHOC-real-eb-btnbar1` (version `"1.7"`) was skipped as `ARCHIVE_EMPTY_STUB`, `ADHOC-real-sn-filemgr` draft was quarantined by the verbatim-excerpt gate, and no proposed fix has been device-tested.
+**Limitations:** `isCrossModel: false` — this replay used a single local open-weights model (not yet a cross-model verification run). `2` queued URLs were skipped (`AUTHOR_SOURCE_CHANGED_REVIEW_REQUIRED`), `ADHOC-DW-LIVE-GETACTIVE` is held as `Cross-Page Match Held` after sibling bleed from `getscannerstatus/#returnvalues`, `F-5664d4a06369` timed out (`TIMED_OUT_RETRY`), `2` drafts were held by quote verification, and no proposed fix has been device-tested.
 
 ## What you can do
 
 <table>
-<tr><th scope="col">Ask, check &amp; explore</th><th scope="col">Inspect verbatim evidence</th></tr>
-<tr><td><img src="screenshots/console.png" alt="Zebra TechDocs Assistant v0.64.0 Ask &amp; Audit workspace in Qingzhi 2.0 paper theme with consent above submit, Quick Guide Check, and mini 3D Knowledge Map"></td><td><img src="screenshots/citation.png" alt="Source quote inspector modal highlighting verbatim StageNow 5.4 official documentation text with split red/green word-level diff"></td></tr>
-<tr><td>Explore the 6-case sample study, replay the recorded `v0.63.0-r4` Swarm run, run 8 instant no-key guide checks, orbit the 3D Knowledge Map, or connect your own Google Gemini or OpenAI API key.</td><td>Compare split red/green word-level diffs beside the exact cited passage and confirm product, edition, and wording before exporting.</td></tr>
+<tr><th scope="col">Ask, check &amp; explore</th><th scope="col">Inspect clean verbatim evidence</th></tr>
+<tr><td><img src="screenshots/console.png" alt="Zebra TechDocs Assistant v0.65.0 Ask &amp; Audit workspace in unboxed Sunlit Paper 2.0 theme with Display popover, Quick Guide Check, and mini 3D Knowledge Map"></td><td><img src="screenshots/citation.png" alt="Expanded DataWedge 15.0 and EMDK 9.0 case cards showing clean split red/green word-level diffs and verified source quotes"></td></tr>
+<tr><td>Explore the 6-case sample study, replay the recorded <code>v0.65.0</code> 14-URL Swarm audit, run 8 instant no-key guide checks, orbit the 3D Knowledge Map, or connect your own Google Gemini or OpenAI API key.</td><td>Compare clean split red/green word-level diffs beside exact cited passages and confirm product, edition, and wording before exporting.</td></tr>
 </table>
-
-`console.png` and `citation.png` show the built-in verified sample study in `晴纸 2.0`; the `Swarm` Overview capture (on the project site and in the extension repo) shows the `v0.63.0-r4` Swarm Overview preview with 4 semantic threads and `Live Progress Universe`.
 
 ## Try it locally
 
 1. Download either package and verify against [`SHA256SUMS`](SHA256SUMS):
-   - **Chrome Web Store Pure (`v0.64.0`):** [`techdocs-research-harness-v0.64.0-cws.zip`](techdocs-research-harness-v0.64.0-cws.zip) — `61` files, `737,385` bytes, SHA-256 `3628b5a170b445ff528017b7a16e3d500a81f64a99e3cea91f9e100013c12b34`
-   - **Firefox `140+` MV3 (`v0.64.0`):** [`techdocs-research-harness-v0.64.0-firefox.zip`](techdocs-research-harness-v0.64.0-firefox.zip) — `61` files, `737,468` bytes, SHA-256 `fdc349a858c1b95b59d752d8df643a58c483666eac4aa9aaf342e7cca763ea1d`
+   - **Chrome Web Store Pure (`v0.65.0`):** [`techdocs-research-harness-v0.65.0-cws.zip`](techdocs-research-harness-v0.65.0-cws.zip) — `61` files, `846,733` bytes, SHA-256 `45ee75c345deb0a19213984c369682885ed884f80e6f7aeed4cd69e3afef6f58`
+   - **Firefox `140+` MV3 (`v0.65.0`):** [`techdocs-research-harness-v0.65.0-firefox.zip`](techdocs-research-harness-v0.65.0-firefox.zip) — `61` files, `846,816` bytes, SHA-256 `91cdae2d4fe7d747723228d0edb2e69cc0b00b26b74fbc5a604b994f87ad0450`
 2. Unzip the Chrome package, open `chrome://extensions` in a test profile permitted by your organization, enable **Developer mode**, choose **Load unpacked**, and select the folder containing `manifest.json`.
 3. Click the **Zebra TechDocs Assistant** toolbar icon to open the calm status-hero `popup.html` launcher — run a quick check right inside the popup, open the Chrome side panel, or click **↗ Full Tab** (or press `Alt+Shift+H`).
-4. Open **Swarm** (`Overview | Board | Members | Graph`) to replay the recorded `v0.63.0-r4` autonomous Swarm run immediately with zero API key required.
+4. Open **Swarm** (`Overview | Board | Members | Graph`) to replay the recorded `v0.65.0` 14-URL autonomous audit immediately with zero API key required.
 5. Run **Quick Guide Check (No Key)** on **Ask & Audit** (paste text, check an open Zebra TechDocs tab, or test either built-in sample: `StageNow 5.4` or `DataWedge 15.0`) to execute all **8 zero-key checks** and copy a plain-English writer checklist.
-6. Explore **Knowledge Map** and **Report & Replies** (resizable split panes, Collapse/Maximize, density & `A−/A/A+` controls, Reset Layout, search/facets/sort with **Undo**, split red/green word-level diffs, ready replies, and 12-column CSV/Excel plus 2-page PDF/HTML/Markdown/JSON exports).
+6. Explore **Knowledge Map** and **Report & Replies** (unboxed `Display ▾` popover, `Filters` drawer, density & `A−/A/A+` controls, Collapse/Maximize, Reset Layout, search/sort with **Undo**, split red/green word-level diffs, ready replies, consolidated Markdown patch bundle, **14-column CSV/Excel**, and **real 2-page PDF executive brief**).
 7. For a **new live analysis**, open **Settings** to connect your approved **Google Gemini** or **OpenAI** API key (stored in temporary browser memory only), click **Test Connection**, check the public-source confirmation box above the start button on **Ask & Audit**, and start your question, forum audit, or Swarm run.
 
 [Chrome Web Store listing](https://chromewebstore.google.com/detail/techdocs-research-harness/fkjggallnfglobmgnmcjhhpbabpcdnbp): review is pending; store installation has not yet been independently confirmed. Independent student research — not official Zebra documentation. **`$0/mo` local browser storage** (no separate database or server required); live model usage, maintenance, and human review carry separate costs. Use public inputs only.
