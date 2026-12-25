@@ -2,7 +2,7 @@
 
 **Fix the obstacles that recur. Use the existing guide when it already answers the question.**
 
-[Read the online report](https://1235357.github.io/zebra-public-site-archive/) · [Four-page report (PDF)](https://1235357.github.io/zebra-public-site-archive/zebra-techdocs-report.pdf) · [Explore the 54 cases](https://1235357.github.io/zebra-public-site-archive/cases.html) · [Plugin source repository](https://github.com/1235357/zebra-techdocs-research-harness) · [Try the optional extension](https://1235357.github.io/zebra-public-site-archive/extension.html)
+[Read the online report](https://1235357.github.io/zebra-public-site-archive/) · [Four-page report (PDF)](https://1235357.github.io/zebra-public-site-archive/zebra-techdocs-report.pdf) · [Explore the 54 cases](https://1235357.github.io/zebra-public-site-archive/cases.html) · [Plugin source repository](https://github.com/1235357/zebra-techdocs-research-harness) · [Try the optional extension (`v0.66.0`)](https://1235357.github.io/zebra-public-site-archive/extension.html) · [Watch 87s walkthrough (MP4)](https://1235357.github.io/zebra-public-site-archive/extension/zebra-extension-v0.66.0-demo.mp4) · [Live 225-URL Flagship Portal](https://zebra-techdocs-practicum.vercel.app/)
 
 <p align="center"><img src="docs/figures/case-patterns.svg" width="840" alt="Fifty-four public cases organized into four recurring themes, split by editorial decision"></p>
 
