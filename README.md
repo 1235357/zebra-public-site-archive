@@ -2,11 +2,11 @@
 
 **Fix the obstacles that recur. Use the existing guide when it already answers the question.**
 
-[Read the online report](https://1235357.github.io/zebra-public-site-archive/) · [Four-page report (PDF)](https://1235357.github.io/zebra-public-site-archive/zebra-techdocs-report.pdf) · [Explore the 54 cases](https://1235357.github.io/zebra-public-site-archive/cases.html) · [Plugin source repository](https://github.com/1235357/zebra-techdocs-research-harness) · [Try the optional extension (`v1.0.0`)](https://1235357.github.io/zebra-public-site-archive/extension.html) · [Watch 103s walkthrough (MP4)](https://1235357.github.io/zebra-public-site-archive/extension/zebra-extension-v1.0.0-demo.mp4) · [Live 225-URL Flagship Portal](https://zebra-techdocs-practicum.vercel.app/)
+[Read the online report](https://1235357.github.io/zebra-public-site-archive/) · [Four-page report (PDF)](https://1235357.github.io/zebra-public-site-archive/zebra-techdocs-report.pdf) · [Explore the 54 cases](https://1235357.github.io/zebra-public-site-archive/cases.html) · [Plugin source repository](https://github.com/1235357/zebra-techdocs-research-harness) · [Try the optional extension (`v1.0.1`)](https://1235357.github.io/zebra-public-site-archive/extension.html) · [Download `v1.0.1` Chrome ZIP](https://1235357.github.io/zebra-public-site-archive/extension/techdocs-research-harness-v1.0.1-cws.zip) · [Watch 103s walkthrough (recorded on `v1.0.0`)](https://1235357.github.io/zebra-public-site-archive/extension/zebra-extension-v1.0.0-demo.mp4) · [Live 682-thread Report Portal (`v1.0.1`)](https://zebra-techdocs-practicum.vercel.app/)
 
 <p align="center"><img src="docs/figures/case-patterns.svg" width="840" alt="Fifty-four public cases organized into four recurring themes, split by editorial decision"></p>
 
-Zebra asked what would help developers get an answer before posting, and what support could answer from the existing documentation after they post. We screened 2,852 public threads and reviewed 54 cases against relevant TechDocs. The result is four checks writers can apply across cases, not 54 proposed edits.
+Zebra asked what would help developers get an answer before posting, and what support could answer from the existing documentation after they post. We screened 2,852 public threads (expanded Dec 25, 2026 to **682 unique Zebra threads / 611 confirmed MC SW** across the 2,922-page archive, plus **102 live `<<<<<<< HEAD` merge-conflict markers** on 6 `/latest/` TechDocs pages and **9 post-Oct-26 forum threads**) and deep-reviewed 54 cases against relevant TechDocs. The result is four checks writers can apply across cases, not 54 proposed edits.
 
 | Check | First case to open |
 | --- | --- |
