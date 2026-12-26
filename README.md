@@ -6,7 +6,7 @@
 
 <p align="center"><img src="docs/figures/case-patterns.svg" width="840" alt="Fifty-four public cases organized into four recurring themes, split by editorial decision"></p>
 
-Zebra asked what would help developers get an answer before posting, and what support could answer from the existing documentation after they post. We screened 2,852 public threads (expanded Dec 25, 2026 to **682 unique Zebra threads / 611 confirmed MC SW** across the 2,922-page archive, plus **102 live `<<<<<<< HEAD` merge-conflict markers** on 6 `/latest/` TechDocs pages and **9 post-Oct-26 forum threads**) and deep-reviewed 54 cases against relevant TechDocs. The result is four checks writers can apply across cases, not 54 proposed edits.
+Zebra asked what would help developers get an answer before posting, and what support could answer from the existing documentation after they post. We screened 2,852 public threads (expanded Dec 26, 2026 to **682 unique Zebra threads / 599 confirmed MC SW** across the 2,922-page archive, plus **104 live `/latest/` TechDocs pages exposing 3,887 raw `<<<<<<< HEAD` merge-conflict markers** from commit `02dae315` across 5 portals and **14 post-Oct-26 forum threads**) and deep-reviewed 54 cases against relevant TechDocs. The result is four checks writers can apply across cases, not 54 proposed edits.
 
 | Check | First case to open |
 | --- | --- |
