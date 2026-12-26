@@ -67,7 +67,7 @@ if (finder) {
     list.replaceChildren(...cards);
     list.hidden = !matches.length;
     count.textContent = matches.length === 0 ? 'No matching cases. Try fewer words, choose both samples, or change the decision filter.'
-      : 'Showing ' + cards.length + ' of ' + matches.length + ' matching cases.';
+      : 'Showing ' + cards.length + ' of ' + matches.length + ' matching follow-up cases (title, opening-post and targeted EB/EHS samples).';
     more.hidden = matches.length <= shown;
   }
   const opts = new URLSearchParams(location.search);
