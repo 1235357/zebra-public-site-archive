@@ -1,5 +1,13 @@
-function openLinkedCase() {
+function openLinkedCase(event) {
   const id = location.hash.slice(1);
+  if (id === 'support-finder') {
+    const previous = event?.oldURL ? new URL(event.oldURL).hash : '';
+    const result = Array.from(document.querySelectorAll('#support-finder ol a')).find(a => a.hash === previous);
+    const target = result || document.getElementById('support-finder-title');
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: 'nearest'});
+    return;
+  }
   if (!/^(?:NEW|BODY|targeted-BODY)-[a-f0-9]{10}$/.test(id)) return;
   const caseCard = document.getElementById(id);
   if (!caseCard) return;
@@ -10,7 +18,6 @@ function openLinkedCase() {
   caseCard.scrollIntoView();
 }
 window.addEventListener('hashchange', openLinkedCase);
-openLinkedCase();
 
 const finder = document.querySelector('#support-finder');
 if (finder) {
@@ -43,11 +50,33 @@ if (finder) {
     };
   });
   const records = [...broadRecords, ...targetedRecords];
+  // Index the original review text before adding navigation to each record.
+  for (const record of records) {
+    const row = document.getElementById(record.id);
+    const details = row.matches('details') ? row : row.querySelector('details');
+    const back = document.createElement('a');
+    back.href = '#support-finder';
+    back.className = 'case-return';
+    back.textContent = 'Back to support results';
+    details.append(back);
+    details.querySelector('summary').addEventListener('click', () => {
+      if (details.open && location.hash !== '#' + record.id) return;
+      const url = new URL(location.href);
+      url.hash = details.open ? 'support-finder' : record.id;
+      history.replaceState(history.state, '', url);
+    });
+  }
   const outcome = {
     scoped: 'Answer a specific part',
     clarify: 'Ask for a missing fact',
     hold: 'Hold the reply',
     screened: 'Screened out or scope uncertain',
+  };
+  const samples = {
+    title: 'Title review',
+    opening: 'Opening-post review',
+    targeted: 'Targeted EB/EHS follow-up',
+    all: 'All samples, including overlaps',
   };
   function show() {
     const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
@@ -59,6 +88,8 @@ if (finder) {
       const tag = document.createElement('small');
       a.href = '#' + r.id;
       a.textContent = r.title;
+      tag.id = 'outcome-' + r.id;
+      a.setAttribute('aria-describedby', tag.id);
       tag.dataset.outcome = r.decision;
       tag.textContent = outcome[r.decision] + ' · ' + (r.sample === 'targeted' ? 'Targeted follow-up' : r.sample === 'opening' ? 'Opening post' : 'Title');
       li.append(a, tag);
@@ -66,24 +97,45 @@ if (finder) {
     });
     list.replaceChildren(...cards);
     list.hidden = !matches.length;
-    count.textContent = matches.length === 0 ? 'No matching cases. Try fewer words, choose both samples, or change the decision filter.'
-      : 'Showing ' + cards.length + ' of ' + matches.length + ' matching follow-up cases (title, opening-post and targeted EB/EHS samples).';
+    count.textContent = matches.length === 0
+      ? 'No matching reviews. Try fewer words or clear the filters.'
+      : 'Showing ' + cards.length + ' of ' + matches.length +
+        (matches.length === 1 ? ' review. ' : ' reviews. ') + samples[sample.value] + '.';
     more.hidden = matches.length <= shown;
   }
-  const opts = new URLSearchParams(location.search);
-  if ([...sample.options].some(o => o.value === opts.get('sample'))) sample.value = opts.get('sample');
-  if ([...decision.options].some(o => o.value === opts.get('decision'))) decision.value = opts.get('decision');
-  for (const el of [sample, decision]) el.addEventListener('change', () => {
+
+  const fields = [['sample', sample], ['decision', decision]];
+  function restoreFilters() {
+    const opts = new URLSearchParams(location.search);
+    for (const [key, field] of fields) {
+      const value = opts.get(key);
+      field.value = [...field.options].some(o => o.value === value) ? value : field.options[0].value;
+    }
+    show();
+  }
+  function updateFilters() {
     const url = new URL(location.href);
-    for (const [key, field] of [['sample', sample], ['decision', decision]]) {
+    for (const [key, field] of fields) {
       if (field.value && field.value !== 'all') url.searchParams.set(key, field.value);
       else url.searchParams.delete(key);
     }
-    history.replaceState(null, '', url);
+    // Only public categories go into the address. Free text stays in the tab.
+    url.hash = 'support-finder';
+    history.replaceState(history.state, '', url);
     shown = 8;
     show();
+  }
+  window.addEventListener('popstate', restoreFilters);
+  for (const field of [sample, decision]) field.addEventListener('change', updateFilters);
+  search.addEventListener('input', updateFilters);
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    search.value = '';
+    sample.value = 'all';
+    decision.value = '';
+    updateFilters();
+    search.focus();
   });
-  search.addEventListener('input', () => { shown = 8; show(); });
   more.addEventListener('click', () => {
     const previous = list.children.length;
     shown += 8;
@@ -95,6 +147,7 @@ if (finder) {
     const link = event.target.closest('a');
     if (link?.hash === location.hash) openLinkedCase();
   });
-  show();
+  restoreFilters();
   finder.hidden = false;
 }
+openLinkedCase();

@@ -88,89 +88,83 @@
     return node;
   }
 
-  function wrapLines(str, maxChars, maxLines) {
-    const ws = String(str || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
-    const lines = [];
-    let cur = "";
-    let truncated = false;
-    for (let i = 0; i < ws.length; i++) {
-      const w = ws[i];
-      const next = cur ? cur + " " + w : w;
-      if (next.length <= maxChars || !cur) {
-        cur = next;
-      } else {
-        if (lines.length >= maxLines - 1) {
-          truncated = true;
-          break;
-        }
-        lines.push(cur);
-        cur = w;
-      }
+  // Use the same source fields in both views. Long questions wrap in the
+  // reading column, and the downloaded vector grows to fit every line.
+  function caseFlow(state, question, nextStep) {
+    const flow = document.createElement("dl");
+    flow.className = "case-review-flow";
+    for (const [label, text] of [["Developer question", question], [state, nextStep]]) {
+      const group = document.createElement("div");
+      const title = document.createElement("dt");
+      const detail = document.createElement("dd");
+      title.textContent = label;
+      detail.textContent = text;
+      group.append(title, detail);
+      flow.appendChild(group);
     }
-    if (cur && lines.length < maxLines) lines.push(cur);
-    if (truncated && lines.length) {
-      let last = lines[lines.length - 1];
-      if (last.length > maxChars - 1) {
-        const cut = last.slice(0, maxChars - 1);
-        const sp = cut.lastIndexOf(" ");
-        last = sp > 8 ? cut.slice(0, sp) : cut;
-      }
-      last = last.replace(/[\s,.;:\-]+$/, "").replace(/\s+\b(?:the|a|an|of|to|for|with|and|or|in|on|at|by|is|are|that|this)$/i, "");
-      lines[lines.length - 1] = last + "\u2026";
-    }
-    return lines.length ? lines : ["\u2014"];
+    return flow;
   }
 
-  function buildCaseSvg(entryId, heading, state, disposition, question, verdict) {
-    const palette =
-      disposition === "edit"
-        ? { badge: "#B42318", badgeBg: "#FEF3F2", border: "#B54708", bg: "#FFFAEB", actionBorder: "#155EEF", actionBg: "#EFF4FF", arrow: "#B42318", tag: "REVIEW EDIT" }
-        : disposition === "keep"
-        ? { badge: "#067647", badgeBg: "#ECFDF3", border: "#067647", bg: "#ECFDF3", actionBorder: "#067647", actionBg: "#F6FEF9", arrow: "#067647", tag: "EXISTING GUIDE" }
-        : disposition === "hold"
-        ? { badge: "#B54708", badgeBg: "#FFFAEB", border: "#B54708", bg: "#FFFAEB", actionBorder: "#475467", actionBg: "#F9FAFB", arrow: "#B54708", tag: "VERIFY FIRST" }
-        : { badge: "#5925DC", badgeBg: "#F4F3FF", border: "#5925DC", bg: "#F4F3FF", actionBorder: "#5925DC", actionBg: "#F9F8FF", arrow: "#5925DC", tag: "DRAFT FIX" };
+  function wrapLines(text, limit) {
+    const lines = [];
+    let line = "";
+    for (let word of text.trim().split(/\s+/)) {
+      if (line && line.length + word.length + 1 > limit) {
+        lines.push(line);
+        line = "";
+      }
+      while (word.length > limit) {
+        lines.push(word.slice(0, limit));
+        word = word.slice(limit);
+      }
+      line = line ? line + " " + word : word;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
 
+  function buildCaseSvg(entryId, heading, state, question, nextStep) {
     const svg = svgEl("svg", {
-      viewBox: "0 0 760 228",
-      class: "case-live-svg",
       role: "img",
-      "aria-label": "Visual summary diagram for " + entryId + ": " + heading,
+      "aria-label": heading + ". " + question + " " + state + ". " + nextStep,
+      "font-family": "system-ui, sans-serif",
     });
-    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 760, height: 228, rx: 8, fill: "#FFFFFF", stroke: "#D0D5DD" }));
-    svg.appendChild(svgEl("rect", { x: 1, y: 1, width: 758, height: 34, rx: 7, fill: "#F8FAFC" }));
-    svg.appendChild(svgEl("text", { x: 16, y: 22, fill: "#101828", "font-size": 12, "font-weight": 700, "font-family": "system-ui, sans-serif" }, entryId + " \u00b7 " + heading.slice(0, 58)));
-    svg.appendChild(svgEl("text", { x: 744, y: 22, fill: palette.badge, "font-size": 11, "font-weight": 700, "text-anchor": "end", "font-family": "system-ui, sans-serif" }, state.slice(0, 34)));
-
-    // Left box: Developer question
-    svg.appendChild(svgEl("rect", { x: 18, y: 50, width: 300, height: 124, rx: 6, fill: palette.bg, stroke: palette.border, "stroke-width": 1.4 }));
-    svg.appendChild(svgEl("text", { x: 30, y: 70, fill: palette.border, "font-size": 10.5, "font-weight": 700, "font-family": "system-ui, sans-serif" }, "1. DEVELOPER QUESTION"));
-    wrapLines(question, 40, 5).forEach((line, idx) => {
-      svg.appendChild(svgEl("text", { x: 30, y: 90 + idx * 16, fill: "#1D2939", "font-size": 11.5, "font-family": "system-ui, sans-serif" }, line));
-    });
-
-    // Center arrow + badge
-    svg.appendChild(svgEl("line", { x1: 318, y1: 112, x2: 438, y2: 112, stroke: palette.arrow, "stroke-width": 1.8, "stroke-dasharray": "4 3" }));
-    svg.appendChild(svgEl("polygon", { points: "438,112 430,107 430,117", fill: palette.arrow }));
-    svg.appendChild(svgEl("rect", { x: 332, y: 99, width: 92, height: 26, rx: 4, fill: "#FFFFFF", stroke: palette.arrow, "stroke-width": 1.2 }));
-    svg.appendChild(svgEl("text", { x: 378, y: 116, fill: palette.arrow, "font-size": 10, "font-weight": 700, "text-anchor": "middle", "font-family": "system-ui, sans-serif" }, palette.tag));
-
-    // Right box: Recommended next step
-    svg.appendChild(svgEl("rect", { x: 442, y: 50, width: 300, height: 124, rx: 6, fill: palette.actionBg, stroke: palette.actionBorder, "stroke-width": 1.4 }));
-    svg.appendChild(svgEl("text", { x: 454, y: 70, fill: palette.actionBorder, "font-size": 10.5, "font-weight": 700, "font-family": "system-ui, sans-serif" }, "2. RECOMMENDED NEXT STEP"));
-    wrapLines(verdict || state, 40, 5).forEach((line, idx) => {
-      svg.appendChild(svgEl("text", { x: 454, y: 90 + idx * 16, fill: "#1D2939", "font-size": 11.5, "font-family": "system-ui, sans-serif" }, line));
-    });
-
-    // Footer bar
-    svg.appendChild(svgEl("rect", { x: 18, y: 186, width: 724, height: 28, rx: 4, fill: "#F9FAFB", stroke: "#E4E7EC" }));
-    svg.appendChild(svgEl("text", { x: 30, y: 204, fill: "#475467", "font-size": 10.5, "font-family": "system-ui, sans-serif" }, "Generated locally in browser from archived forum + TechDocs record (" + entryId + ") \u00b7 Editorial review only."));
+    svg.appendChild(svgEl("title", null, entryId + " · " + heading));
+    const width = 760;
+    const backdrop = svgEl("rect", { width, fill: "#fffefa" });
+    svg.appendChild(backdrop);
+    let y = 32;
+    function write(text, size, weight, fill, limit) {
+      for (const line of wrapLines(text, limit)) {
+        svg.appendChild(svgEl("text", {
+          x: 52, y, fill, "font-size": size, "font-weight": weight,
+        }, line));
+        y += size + 9;
+      }
+    }
+    write(entryId + " · Editorial review", 15, 500, "#585653", 60);
+    write(heading, 21, 700, "#181715", 43);
+    y += 18;
+    const questionY = y - 6;
+    write("Developer question", 17, 700, "#585653", 50);
+    write(question, 17, 400, "#2b2926", 59);
+    y += 20;
+    const decisionY = y - 6;
+    write(state, 17, 700, "#002fa7", 50);
+    write(nextStep, 17, 400, "#2b2926", 59);
+    svg.appendChild(svgEl("line", {
+      x1: 27, x2: 27, y1: questionY, y2: decisionY, stroke: "#aba9a4", "stroke-width": 2,
+    }));
+    svg.appendChild(svgEl("circle", { cx: 27, cy: questionY, r: 7, fill: "#585653" }));
+    svg.appendChild(svgEl("circle", { cx: 27, cy: decisionY, r: 7, fill: "#002fa7" }));
+    write("Archived forum and TechDocs sources · " + entryId, 14, 500, "#585653", 62);
+    backdrop.setAttribute("height", y);
+    svg.setAttribute("viewBox", "0 0 " + width + " " + y);
     return svg;
   }
 
   function downloadSvg(svgNode, filename) {
     const clone = svgNode.cloneNode(true);
-    clone.setAttribute("xmlns", SVG_NS);
     const vb = (clone.getAttribute("viewBox") || "").trim().split(/\s+/);
     if (vb.length === 4 && !clone.hasAttribute("width")) {
       clone.setAttribute("width", vb[2]);
@@ -188,7 +182,7 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // Opt-in local audio brief (Web Speech API, zero network)
+  // The browser chooses the speech provider and voice.
   const speechOk =
     typeof window !== "undefined" &&
     "speechSynthesis" in window &&
@@ -234,7 +228,7 @@
   }
 
   window.addEventListener("hashchange", stopAudio);
-  window.addEventListener("beforeunload", stopAudio);
+  window.addEventListener("pagehide", stopAudio);
 
   // Expand / Collapse visible toggle + Copy view link
   const expandBtn = document.createElement("button");
@@ -247,13 +241,14 @@
   shareBtn.type = "button";
   shareBtn.className = "case-expand-toggle case-copy-note";
   shareBtn.textContent = "Copy view link";
+  shareBtn.setAttribute("aria-live", "polite");
   filterBar.appendChild(shareBtn);
 
   const tryRow = document.createElement("div");
   tryRow.className = "case-try-row";
   const tryLbl = document.createElement("span");
   tryLbl.className = "case-try-label";
-  tryLbl.textContent = "Try:";
+  tryLbl.textContent = "Sample searches";
   tryRow.appendChild(tryLbl);
   [
     { label: "Target URI upload", q: "Target URI upload" },
@@ -268,16 +263,9 @@
       select.value = "";
       pattern.value = "";
       query.value = ex.q;
-      update();
-      const firstVis = indexed
-        .filter((e) => !e.item.hidden)
-        .sort((a, b) => (listEl ? Array.prototype.indexOf.call(listEl.children, a.item) - Array.prototype.indexOf.call(listEl.children, b.item) : 0))[0];
-      if (firstVis && firstVis.details) {
-        firstVis.details.open = true;
-        updateExpandButton(indexed.filter((e) => !e.item.hidden));
-        firstVis.item.scrollIntoView({ block: "nearest" });
-      }
-      try { history.replaceState(null, "", buildViewUrl()); } catch {}
+      const first = update()[0];
+      history.replaceState(history.state, "", buildViewUrl(first?.id));
+      reveal();
     });
     tryRow.appendChild(btn);
   });
@@ -322,6 +310,7 @@
       if (listEl) listEl.appendChild(s.entry.item);
       const queryOk = !searchTerms.length || s.hits >= minHits;
       const hidden = !(s.dispOk && s.patOk && queryOk);
+      if (hidden && s.entry.id === activeAudioId) stopAudio();
       s.entry.item.hidden = hidden;
       if (!hidden) visibleEntries.push(s.entry);
     }
@@ -333,7 +322,7 @@
       " cases shown" +
       (pattern.value ? " \u00b7 " + pattern.selectedOptions[0].textContent : "") +
       (select.value ? " \u00b7 " + select.selectedOptions[0].textContent : "") +
-      (isLongQuestion && n > 0 ? " \u00b7 Matched to pasted question" : "") +
+      (isLongQuestion && n > 0 ? " \u00b7 Ranked by shared terms" : "") +
       (n === 0 ? " \u00b7 No match. Try a product name or a shorter phrase, or clear the filters." : "");
 
     decisionLinks.forEach((link) => {
@@ -342,14 +331,20 @@
         targetDisp = new URL(link.href, window.location.href).searchParams.get("decision") || "";
       } catch {}
       const active = Boolean(select.value && targetDisp === select.value);
-      link.setAttribute("aria-pressed", String(active));
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
       link.classList.toggle("is-filter-active", active);
     });
     updateExpandButton(visibleEntries);
+    return visibleEntries;
   }
 
   function reveal() {
     const id = location.hash.slice(1);
+    if (id === "case-list") {
+      document.getElementById(id).focus({ preventScroll: true });
+      return;
+    }
     if (!/^ZF-[a-f0-9]{16}$/.test(id)) return;
     const item = document.getElementById(id);
     if (item) {
@@ -357,19 +352,21 @@
         select.value = "";
         pattern.value = "";
         query.value = "";
+        history.replaceState(history.state, "", buildViewUrl(id));
         update();
       }
       const det = item.querySelector("details");
       if (det) det.open = true;
       updateExpandButton(indexed.filter((e) => !e.item.hidden));
-      item.scrollIntoView();
+      det?.querySelector("summary").focus({ preventScroll: true });
+      item.scrollIntoView({ block: "start" });
     }
   }
 
   function copyText(text, btn, defaultLabel) {
-    const done = () => {
-      btn.textContent = "Copied \u2713";
-      btn.classList.add("is-copied");
+    const finish = (ok) => {
+      btn.textContent = ok ? "Copied" : "Copy unavailable";
+      btn.classList.toggle("is-copied", ok);
       window.setTimeout(() => {
         btn.textContent = defaultLabel;
         btn.classList.remove("is-copied");
@@ -382,14 +379,14 @@
       ta.className = "case-offscreen";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        done();
-      } catch {}
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch {}
       ta.remove();
+      btn.focus({ preventScroll: true });
+      finish(copied);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
+      navigator.clipboard.writeText(text).then(() => finish(true)).catch(fallback);
     } else {
       fallback();
     }
@@ -422,23 +419,42 @@
     diagBtn.className = "case-diagram-btn";
     diagBtn.textContent = "Diagram";
     diagBtn.setAttribute("aria-expanded", "false");
+    diagBtn.setAttribute("aria-description", heading);
     let diagDrawer = null;
+    const closeDiagram = (event) => {
+      if (event.key !== "Escape" || !diagDrawer || diagDrawer.hidden) return;
+      event.preventDefault();
+      diagBtn.click();
+      diagBtn.focus();
+    };
+    diagBtn.addEventListener("keydown", closeDiagram);
     diagBtn.addEventListener("click", () => {
       if (!diagDrawer) {
         diagDrawer = document.createElement("div");
         diagDrawer.className = "case-diagram-drawer";
+        diagDrawer.id = "diagram-" + entry.id;
+        diagDrawer.addEventListener("keydown", closeDiagram);
+        diagBtn.setAttribute("aria-controls", diagDrawer.id);
         const head = document.createElement("div");
         head.className = "case-diagram-head";
         const label = document.createElement("strong");
-        label.textContent = "Live summary diagram";
-        const svg = buildCaseSvg(entry.id, heading, state, entry.item.dataset.disposition || "", question, nextStepText);
+        label.textContent = "Editorial review";
         const dlBtn = document.createElement("button");
         dlBtn.type = "button";
         dlBtn.className = "case-diagram-btn";
         dlBtn.textContent = "Download SVG";
-        dlBtn.addEventListener("click", () => downloadSvg(svg, entry.id.toLowerCase() + "-summary.svg"));
+        dlBtn.addEventListener("click", () => {
+          const svg = buildCaseSvg(entry.id, heading, state, question, nextStepText);
+          downloadSvg(svg, entry.id.toLowerCase() + "-summary.svg");
+        });
         head.append(label, dlBtn);
-        diagDrawer.append(head, svg);
+        const scroll = document.createElement("div");
+        scroll.className = "case-diagram-scroll";
+        scroll.tabIndex = 0;
+        scroll.setAttribute("role", "region");
+        scroll.setAttribute("aria-label", "Question and next step for " + heading);
+        scroll.appendChild(caseFlow(state, question, nextStepText));
+        diagDrawer.append(head, scroll);
         quickBar.after(diagDrawer);
         diagBtn.textContent = "Hide diagram";
         diagBtn.setAttribute("aria-expanded", "true");
@@ -457,6 +473,7 @@
     copyBtn.type = "button";
     copyBtn.className = "case-copy-note";
     copyBtn.textContent = "Copy review note";
+    copyBtn.setAttribute("aria-live", "polite");
     copyBtn.addEventListener("click", () => {
       const note = [
         "Case: " + entry.id + " (" + heading + ")",
@@ -484,11 +501,23 @@
       quickBar.appendChild(listenBtn);
     }
 
+    const back = document.createElement("a");
+    back.className = "case-return";
+    back.href = "#case-list";
+    back.textContent = "Back to results";
+    quickBar.appendChild(back);
+
     if (verdictBox) verdictBox.after(quickBar);
     else linksBar.before(quickBar);
 
     if (entry.details) {
+      // Native mouse and keyboard activation both fire click before details toggles.
+      entry.details.querySelector("summary").addEventListener("click", () => {
+        if (entry.details.open && location.hash !== "#" + entry.id) return;
+        history.replaceState(history.state, "", buildViewUrl(entry.details.open ? null : entry.id));
+      });
       entry.details.addEventListener("toggle", () => {
+        if (!entry.details.open && activeAudioId === entry.id) stopAudio();
         updateExpandButton(indexed.filter((e) => !e.item.hidden));
       });
     }
@@ -500,10 +529,11 @@
     visible.forEach((e) => {
       if (e.details) e.details.open = shouldOpen;
     });
+    if (!shouldOpen) history.replaceState(history.state, "", buildViewUrl());
     updateExpandButton(visible);
   });
 
-  function buildViewUrl() {
+  function buildViewUrl(target) {
     const url = new URL(location.href);
     const qVal = query.value.trim();
     if (qVal) url.searchParams.set("q", qVal);
@@ -515,16 +545,16 @@
       if (field.value) url.searchParams.set(k, field.value);
       else url.searchParams.delete(k);
     }
-    if (!url.hash || url.hash.startsWith("#ZF-")) url.hash = "#case-list";
+    url.hash = target || "case-list";
     return url;
   }
 
   shareBtn.addEventListener("click", () => {
-    copyText(buildViewUrl().toString(), shareBtn, "Copy view link");
+    copyText(location.href, shareBtn, "Copy view link");
   });
 
   function updateFilter() {
-    history.replaceState(null, "", buildViewUrl());
+    history.replaceState(history.state, "", buildViewUrl());
     update();
   }
 
@@ -561,24 +591,21 @@
 
   filterBar.hidden = false;
   count.hidden = false;
-  query.addEventListener("input", () => {
-    history.replaceState(null, "", buildViewUrl());
-    update();
-  });
+  query.addEventListener("input", updateFilter);
   select.addEventListener("change", updateFilter);
   pattern.addEventListener("change", updateFilter);
   window.addEventListener("hashchange", reveal);
 
-  const params = new URLSearchParams(location.search);
-  const initialQ = params.get("q");
-  if (initialQ) query.value = initialQ;
-  for (const [k, field] of [
-    ["pattern", pattern],
-    ["decision", select],
-  ]) {
-    const chosen = params.get(k);
-    if (Array.from(field.options).some((x) => x.value === chosen)) field.value = chosen;
+  function restoreView() {
+    const params = new URLSearchParams(location.search);
+    query.value = params.get("q") || "";
+    for (const [key, field] of [["pattern", pattern], ["decision", select]]) {
+      const chosen = params.get(key);
+      field.value = Array.from(field.options).some((x) => x.value === chosen) ? chosen : "";
+    }
+    update();
   }
-  update();
+  window.addEventListener("popstate", restoreView);
+  restoreView();
   reveal();
 })();
