@@ -1,6 +1,6 @@
 # How we reached the findings
 
-[Read the brief](Zebra_Findings_Decision_Brief.pdf) · [Open the evidence appendix](Zebra_Writer_Check_Evidence_20261211.md) · [See the original cases](https://zebra-techdocs-practicum.vercel.app/#cases)
+[Read the brief](archive/Zebra_Findings_Decision_Brief.pdf) · [Open the evidence appendix](Zebra_Writer_Check_Evidence_20261211.md) · [See the original cases](https://zebra-techdocs-practicum.vercel.app/#cases)
 
 We wanted to answer two questions. **What could the documentation explain better before someone posts?** And **what can support answer from a guide that already exists?** A forum post alone does not tell us which is true.
 

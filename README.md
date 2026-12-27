@@ -1,26 +1,25 @@
-# Zebra TechDocs research
+# Zebra TechDocs Engineering Handoff (`v1.1.0`)
 
-**Fix the obstacles that recur. Use the existing guide when it already answers the question.**
+Public handoff repository for the Zebra TechDocs documentation review, two-page executive brief, optional 10-check browser assistant, and historical archive.
 
-[Read the online report](https://1235357.github.io/zebra-public-site-archive/) · [Four-page report (PDF)](https://1235357.github.io/zebra-public-site-archive/zebra-techdocs-report.pdf) · [Explore the 54 cases](https://1235357.github.io/zebra-public-site-archive/cases.html) · [Plugin source repository](https://github.com/1235357/zebra-techdocs-research-harness) · [Try the optional extension (`v1.0.2`)](https://1235357.github.io/zebra-public-site-archive/extension.html) · [Download `v1.0.2` Chrome ZIP](https://1235357.github.io/zebra-public-site-archive/extension/techdocs-research-harness-v1.0.2-cws.zip) · [Watch 103s walkthrough (recorded on `v1.0.0`)](https://1235357.github.io/zebra-public-site-archive/extension/zebra-extension-v1.0.0-demo.mp4) · [Live 682-thread Report Portal (`v1.0.2`)](https://zebra-techdocs-practicum.vercel.app/)
+## Start here
 
-<p align="center"><img src="docs/figures/case-patterns.svg" width="840" alt="Fifty-four public cases organized into four recurring themes, split by editorial decision"></p>
+- **Flagship Engineering Report (canonical):** [Open interactive report](https://zebra-techdocs-practicum.vercel.app/)
+- **Engineering Handoff Hub:** [Open handoff hub](https://1235357.github.io/zebra-public-site-archive/)
+- **2-Page Executive Brief (PDF):** [`docs/Zebra_Executive_Brief_2p.pdf`](docs/Zebra_Executive_Brief_2p.pdf) (`1,104,255` B, `2` pages, `44` clickable links, SHA-256 `27d5c93439e5f87cd17acce8291af5e23f480ec751c6d2628904e79571949019`) · [Vercel mirror](https://zebra-techdocs-practicum.vercel.app/document-reader/Zebra_Executive_Brief_2p.pdf)
+- **Browser Assistant (`v1.1.0`, 10 local checks, `200/200` tests):** [Setup guide & live-test notes](https://1235357.github.io/zebra-public-site-archive/extension.html) · [`plugin/README.md`](plugin/README.md) · [Chrome ZIP (`918,718` B)](plugin/techdocs-research-harness-v1.1.0-cws.zip) · [Firefox ZIP (`918,803` B)](plugin/techdocs-research-harness-v1.1.0-firefox.zip) · [GitHub Release `v1.1.0`](https://github.com/1235357/zebra-techdocs-research-harness/releases/tag/v1.1.0)
+- **Historical Archive & Raw Evidence:** [`docs/archive/`](docs/archive/index.html) · [`archive/`](archive/README.md)
 
-Zebra asked what would help developers get an answer before posting, and what support could answer from the existing documentation after they post. We screened 2,852 public threads (expanded Dec 26, 2026 to **682 unique Zebra threads / 599 confirmed MC SW** across the 2,922-page archive, plus **157 unique `/latest/` TechDocs conflict pages exposing 5,149 raw `<<<<<<< HEAD` merge-conflict markers** (deduplicated across **567 canonical URLs** checked, commit `02dae315`, 5 portals) and **14 post-Oct-26 forum threads**) and deep-reviewed 54 cases against relevant TechDocs. The result is four checks writers can apply across cases, not 54 proposed edits.
+## Latest live verification highlights (December 27, 2026)
 
-| Check | First case to open |
-| --- | --- |
-| Make the described action agree with the field or example | [StageNow upload vs. download](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-1307bb38010b04a6) |
-| Show how to tell setup from success | [Arming and triggering a scanner](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-2dd3a3d61dccff00) |
-| Name the release or platform that the steps apply to | [SDK edition vs. NuGet package version](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-87952b19266547c4) |
-| Link the next relevant step where it is needed | [Enterprise Home Screen link removal](https://1235357.github.io/zebra-public-site-archive/cases.html#ZF-00924fd080651624) |
-
-[Filter the cases by theme and editorial decision](https://1235357.github.io/zebra-public-site-archive/#case-triage). The case reader ties each decision to the forum question and the official guide. All 54 cases include two source views and links to the original pages. The wider views show the forum question and neighboring guide text, not only isolated sentences. Editorial decisions are not a model benchmark, product defect rate, or proof of fewer support requests.
-
-[Follow-up: can the original guides answer?](https://1235357.github.io/zebra-public-site-archive/original-docs-pilot.html) reviews 50 newly sampled public questions separately from the 54 editorial cases. It is a manual evidence check, not a model benchmark. A separate [title coverage audit](https://1235357.github.io/zebra-public-site-archive/original-docs-pilot.html#title-blind-spot) reviews 110 of the 260 opening posts flagged after the title filter missed a product name. Of the 87 eligible cases, 20 supported a scoped reply, 26 needed more information and 41 were put on hold. The [decision table](docs/title-coverage-audit.csv) also records 18 exclusions and five cases of uncertain eligibility. For a concrete writing check, [compare the success signals](https://1235357.github.io/zebra-public-site-archive/#success-signal) in DataWedge, EMDK and StageNow.
+- **Merge-conflict exposure across public portals:** 14 top-level portals and 180+ unique pages contained raw merge-conflict markers (5,361+ markers traced to a two-era branch collision), including 103 pages where markers break inline page scripts in Chromium.
+- **DataWedge 15.0 API sweep (41 unique API URLs):** 0 of 39 `sendBroadcast()` sample pages mention the API index's `sendOrderedBroadcast()` recommendation for Android 14+, and 16 of 41 API pages link to a broken `#example` anchor instead of `#examplecode`.
+- **Forum access transparency:** Automated HTTP requests to `developer.zebra.com` returned HTTP `403` access denied (no bypass attempted), so live forum status relies on interactive browser checks or captured public snapshots.
+- **Zero-key local assistant:** 10 local checks verified on 10 live `techdocs.zebra.com` pages (< 431 ms each) with zero false positives on clean DataWedge reference pages.
 
 ## Repository map
 
-- [Online report and figures](docs/): the source served from `main /docs`. Draw.io files, vector exports, and PDF are together.
-- [Pattern assignments](docs/pattern-index.json) and [source-image provenance](docs/evidence-sources.json): case IDs, source URLs, and capture hashes.
-- [Extension source and setup](https://github.com/1235357/zebra-techdocs-research-harness): independent repository for the frozen browser extension and its documentation. Installation is not required for the report. [Read the guide on this same site](https://1235357.github.io/zebra-public-site-archive/extension.html).
+- `docs/` — GitHub Pages handoff hub (`index.html`), Browser Assistant page (`extension.html`), `Zebra_Executive_Brief_2p.pdf`, dieted vector diagrams (`figures/`, 30 active SVGs slimmed to 0.35 MB), historical December 11 pages, and raw CSV/JSON evidence datasets.
+- `plugin/` — Browser Assistant `v1.1.0` documentation, screenshots, finalized Chrome (`918,718` B) & Firefox (`918,803` B) packages, and LF `SHA256SUMS`.
+- `archive/` — Superseded November demos, November 5 technical status note, six earlier PDFs (December 7–11 briefs, poster, and slides), and nine unused figure drafts.
+- Companion extension source repository: [zebra-techdocs-research-harness](https://github.com/1235357/zebra-techdocs-research-harness).

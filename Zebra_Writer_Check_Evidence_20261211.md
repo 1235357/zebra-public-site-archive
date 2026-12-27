@@ -1,6 +1,6 @@
 # Supporting evidence for the customer decision brief
 
-[Read the one-page decision brief](Zebra_Action_Brief_20261211.pdf) · [Back to the project](README.md)
+[Read the one-page decision brief](archive/Zebra_Action_Brief_20261211.pdf) · [Back to the project](README.md)
 
 December 11, 2026 | Independent Northwestern FORGE study | Public sources only
 

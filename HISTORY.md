@@ -149,7 +149,7 @@ The project follows **real question → official evidence → model response →
 
 ## For a closer look
 
-The [technical status](TECHNICAL_STATUS.md) gives detailed counts, methods, and remaining checks.
+The [technical status](archive/TECHNICAL_STATUS.md) gives detailed counts, methods, and remaining checks.
 
 The [structured report behind the earlier example](https://github.com/1235357/zebra-public-site-archive/blob/5a825ae81fc931334401c4de1b3c67217d64e0d2/faculty-checkin-2026-11-02/demo/report.json) preserves its requirements and open questions. The [archive scope](https://github.com/1235357/zebra-public-site-archive/blob/5a825ae81fc931334401c4de1b3c67217d64e0d2/Zebra_Forum_Backup_2026-10-26/README.txt) and [coverage record](https://github.com/1235357/zebra-public-site-archive/blob/5a825ae81fc931334401c4de1b3c67217d64e0d2/Zebra_Forum_Backup_2026-10-26/BACKUP_COVERAGE.json) explain what the forum snapshot includes and misses.
 

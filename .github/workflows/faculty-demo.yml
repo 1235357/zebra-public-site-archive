@@ -2,11 +2,11 @@ name: Faculty demo checks
 on:
   pull_request:
     paths:
-      - 'faculty-checkin-2026-11-02/**'
+      - 'archive/faculty-checkin-2026-11-02/**'
       - '.github/workflows/faculty-demo.yml'
   push:
     paths:
-      - 'faculty-checkin-2026-11-02/**'
+      - 'archive/faculty-checkin-2026-11-02/**'
       - '.github/workflows/faculty-demo.yml'
 permissions:
   contents: read
@@ -22,14 +22,14 @@ jobs:
         run: |
           node --version
           python3 --version
-          node --check faculty-checkin-2026-11-02/demo/app.js
-          node --test faculty-checkin-2026-11-02/demo/test-demo.cjs
+          node --check archive/faculty-checkin-2026-11-02/demo/app.js
+          node --test archive/faculty-checkin-2026-11-02/demo/test-demo.cjs
       - name: Verify delivered file manifest
         run: |
           python3 - <<'PY'
           import hashlib, json
           from pathlib import Path
-          root = Path('faculty-checkin-2026-11-02')
+          root = Path('archive/faculty-checkin-2026-11-02')
           manifest = json.loads((root / 'MANIFEST.json').read_text())
           expected = manifest['files']
           actual = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name != 'MANIFEST.json'}
