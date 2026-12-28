@@ -1,6 +1,6 @@
-# Zebra TechDocs Assistant · earlier v1.2.0 builds
+# Zebra TechDocs Assistant · v1.2.0 offline packages
 
-**For installation, use the [released ZIPs](../docs/extension/) and [release checksums](../docs/extension/SHA256SUMS).** The files below are earlier builds with the same version number. Their checksums apply only to this folder. The testing notes below describe that earlier snapshot.
+**These packages match the released [`docs/extension/`](../docs/extension/) ZIPs and [release checksums](../docs/extension/SHA256SUMS) byte-for-byte.**
 
 Optional local browser extension for reviewing public Zebra TechDocs pages in Chrome or Firefox. No server, no database, and no API key are required for the **zero-key-first 10-rule local linter**. Optional multi-agent reviews run in a **1:1 Google Native `/swarm` UI** with an interactive **Mention Replay Graph** and explicit human sign-off.
 
@@ -31,30 +31,30 @@ Optional local browser extension for reviewing public Zebra TechDocs pages in Ch
 
 ## Completed live audit & honest limits (Dec 27, 2026)
 
-- **Zero-key Quick Guide Check & test suite:** **`206/206`** Browser Harness unit tests + **`120/120`** Portal JS tests PASS. Tested live on `10` `techdocs.zebra.com` pages (< 431 ms each on pages up to 300 KB), flagging real defects on StageNow, DataWedge, Xamarin, and Enterprise Home Screen (EHS) pages with zero false positives on clean DataWedge reference pages (`getactiveprofile`, `setconfig`, `switchtoprofile`, `softscantrigger`).
+- **Zero-key Quick Guide Check & test suite:** **`215/215`** Browser Harness unit tests + **`120/120`** Portal JS tests PASS. Tested live on `10` `techdocs.zebra.com` pages (< 431 ms each on pages up to 300 KB), flagging real defects on StageNow, DataWedge, Xamarin, and Enterprise Home Screen (EHS) pages with zero false positives on clean DataWedge reference pages (`getactiveprofile`, `setconfig`, `switchtoprofile`, `softscantrigger`).
 - **Completed live portal audit:** **`14` complete infected portals** (**`180` unique `/latest/` + root pages**, **`5,361` raw merge-conflict markers**, **`103` `var mxJSON` JS crashes**, **`13` `<head>` conflicts**, **`dcs/rfid` complete `3` pages / `13` markers**), **`70` Enterprise Browser `re2x` JS casing mismatches**, **`41` DataWedge 15.0 APIs (`0/39` `sendOrderedBroadcast`, `16/41` `#example`)**, **`104` unique live 404s**, and **`599` Mobile Computing Software threads reconciled / `682` screened**.
 - **Forum access limit:** Automated requests to `developer.zebra.com` returned HTTP `403` access denied (no bypass attempted). Live forum threads require interactive browsing or captured public snapshots.
 - **Optional multi-agent AI runs:** The `v1.2.0` deterministic-hybrid Swarm runtime executes `@scout`, `@docs` (10 rules), and `@patterns` locally in JS (`0` LLM calls), completing verified live Single-Q audits in **`47 s / 6 calls`** (`20.2k` tokens, `1` verified diff) and 3-case batches in **`112 s / 11 calls`** (`46.8k` tokens, `3/3` adjudicated). For instant everyday review, start with **Quick Guide Check (No Key)**.
 
-## Archived packages (`v1.2.0`)
+## Release packages (`v1.2.0`)
 
-- **Verified deterministic `v1.2.0` offline packages (`61` files each · `206/206` unit tests PASS):**
-  - Chrome package (`v1.2.0`): [`techdocs-research-harness-v1.2.0-cws.zip`](techdocs-research-harness-v1.2.0-cws.zip) (`930,338` B, SHA-256 `40b053c5ddce8ff2cab346890f863d877300ac6e1779d133c25f3ff1e966ebf9`)
-  - Firefox 140+ package (`v1.2.0`): [`techdocs-research-harness-v1.2.0-firefox.zip`](techdocs-research-harness-v1.2.0-firefox.zip) (`930,423` B, SHA-256 `bc1e3bc3229391c588cf95213372a990f1759e85e0eaff39ff522afb2646acf6`)
-- [Archived checksums](SHA256SUMS) · [Current GitHub Release `v1.2.0`](https://github.com/1235357/zebra-techdocs-research-harness/releases/tag/v1.2.0)
+- **Verified deterministic `v1.2.0` offline packages (`61` files each · `215/215` unit tests PASS):**
+  - Chrome package (`v1.2.0`): [`techdocs-research-harness-v1.2.0-cws.zip`](techdocs-research-harness-v1.2.0-cws.zip) (`950,144` B, SHA-256 `463a96852c10a46fb84ab999ae5c0c5d7f91566796ddfc09905d0d1b489aada2`)
+  - Firefox 140+ package (`v1.2.0`): [`techdocs-research-harness-v1.2.0-firefox.zip`](techdocs-research-harness-v1.2.0-firefox.zip) (`950,229` B, SHA-256 `b65dc5df0b129b69910b9bc0018ce7646433f0dc53f1382251a599294c0ad7b4`)
+- [Package checksums](SHA256SUMS) · [Current GitHub Release `v1.2.0`](https://github.com/1235357/zebra-techdocs-research-harness/releases/tag/v1.2.0)
 
-## Reproducing the earlier build
+## Offline installation
 
 ### Chrome & Chromium
 
-1. Download and unzip the `v1.2.0` Chrome package ([`techdocs-research-harness-v1.2.0-cws.zip`](techdocs-research-harness-v1.2.0-cws.zip), `930,338` B).
+1. Download and unzip the `v1.2.0` Chrome package ([`techdocs-research-harness-v1.2.0-cws.zip`](techdocs-research-harness-v1.2.0-cws.zip), `950,144` B).
 2. Open `chrome://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Click the **Zebra TechDocs Assistant** toolbar icon and open **Ask & Audit -> Quick Guide Check (No Key)**.
 
 ### Firefox 140+
 
-1. Download the `v1.2.0` Firefox package ([`techdocs-research-harness-v1.2.0-firefox.zip`](techdocs-research-harness-v1.2.0-firefox.zip), `930,423` B).
+1. Download the `v1.2.0` Firefox package ([`techdocs-research-harness-v1.2.0-firefox.zip`](techdocs-research-harness-v1.2.0-firefox.zip), `950,229` B).
 2. Open `about:debugging` and select **This Firefox**.
 3. Click **Load Temporary Add-on** and choose the downloaded package archive.
 4. Firefox removes temporary add-ons on restart.
