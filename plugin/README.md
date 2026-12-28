@@ -1,11 +1,13 @@
-# Zebra TechDocs Assistant (`v1.2.0`)
+# Zebra TechDocs Assistant · earlier v1.2.0 builds
+
+**For installation, use the [released ZIPs](../docs/extension/) and [release checksums](../docs/extension/SHA256SUMS).** The files below are earlier builds with the same version number. Their checksums apply only to this folder. The testing notes below describe that earlier snapshot.
 
 Optional local browser extension for reviewing public Zebra TechDocs pages in Chrome or Firefox. No server, no database, and no API key are required for the **zero-key-first 10-rule local linter**. Optional multi-agent reviews run in a **1:1 Google Native `/swarm` UI** with an interactive **Mention Replay Graph** and explicit human sign-off.
 
 - **Flagship Engineering Report (canonical):** [Open interactive report](https://zebra-techdocs-practicum.vercel.app/)
 - **Setup page & live-test notes:** [Open assistant guide](https://1235357.github.io/zebra-public-site-archive/extension.html)
-- **Chrome Web Store (`v1.1.0` submitted · Pending review):** [Item ID `fkjggallnfglobmgnmcjhhpbabpcdnbp`](https://chromewebstore.google.com/detail/techdocs-research-harness/fkjggallnfglobmgnmcjhhpbabpcdnbp)
-- **2-Page Executive Brief (PDF):** [`../docs/Zebra_Executive_Brief_2p.pdf`](../docs/Zebra_Executive_Brief_2p.pdf) (`1,108,135` B, `2` pages, `55` clickable links, Sunlit Paper 2.0)
+- [Chrome Web Store · v1.1.0](https://chromewebstore.google.com/detail/techdocs-research-harness/fkjggallnfglobmgnmcjhhpbabpcdnbp)
+- [Updated two-page brief (PDF)](../docs/Zebra_Executive_Brief_2p.pdf)
 - **Extension source repository:** [github.com/1235357/zebra-techdocs-research-harness](https://github.com/1235357/zebra-techdocs-research-harness)
 
 ## What is new in `v1.2.0`
@@ -14,11 +16,11 @@ Optional local browser extension for reviewing public Zebra TechDocs pages in Ch
 - **1:1 Google Native `/swarm` UI:** Sunlit Paper 2.0 + Midnight Ink multi-agent board separating scout, retrieval, blind citation verifier, and draft writer lanes.
 - **Interactive Mention Replay Graph:** Trace every `@mention` handoff, verification receipt, and cited TechDocs URL step by step before approving any suggested documentation edit.
 
-## What the 10 local checks catch (zero AI key)
+## Earlier review examples
 
 1. Raw and escaped `<<<<<<< HEAD` merge-conflict markers (rendered body, `<head>`, tables, and inline `var mxJSON` scripts).
 2. Broken internal `#anchor` links (such as `#example` missing `#examplecode` across 16/41 DataWedge 15.0 APIs, plus Enterprise Browser and EMDK anchors).
-3. Missing `sendOrderedBroadcast()` guidance on Android 14+ DataWedge `sendBroadcast()` samples (`0/39` today).
+3. Missing `sendOrderedBroadcast()` guidance on Android 14+ DataWedge `sendBroadcast()` samples (separate advisory).
 4. Return-type, key-name, and JS object casing drift (`string array` vs. `ArrayList<Bundle>`, mismatched result keys).
 5. Version and edition mismatches across release-specific instructions.
 6. Rolling `/latest/` link exposure.
@@ -34,15 +36,14 @@ Optional local browser extension for reviewing public Zebra TechDocs pages in Ch
 - **Forum access limit:** Automated requests to `developer.zebra.com` returned HTTP `403` access denied (no bypass attempted). Live forum threads require interactive browsing or captured public snapshots.
 - **Optional multi-agent AI runs:** The `v1.2.0` deterministic-hybrid Swarm runtime executes `@scout`, `@docs` (10 rules), and `@patterns` locally in JS (`0` LLM calls), completing verified live Single-Q audits in **`47 s / 6 calls`** (`20.2k` tokens, `1` verified diff) and 3-case batches in **`112 s / 11 calls`** (`46.8k` tokens, `3/3` adjudicated). For instant everyday review, start with **Quick Guide Check (No Key)**.
 
-## Chrome Web Store status & offline packages (`v1.2.0`)
+## Archived packages (`v1.2.0`)
 
-- **Chrome Web Store (`v1.1.0` submitted · Pending review):** Item ID [`fkjggallnfglobmgnmcjhhpbabpcdnbp`](https://chromewebstore.google.com/detail/techdocs-research-harness/fkjggallnfglobmgnmcjhhpbabpcdnbp).
 - **Verified deterministic `v1.2.0` offline packages (`61` files each · `206/206` unit tests PASS):**
   - Chrome package (`v1.2.0`): [`techdocs-research-harness-v1.2.0-cws.zip`](techdocs-research-harness-v1.2.0-cws.zip) (`930,338` B, SHA-256 `40b053c5ddce8ff2cab346890f863d877300ac6e1779d133c25f3ff1e966ebf9`)
   - Firefox 140+ package (`v1.2.0`): [`techdocs-research-harness-v1.2.0-firefox.zip`](techdocs-research-harness-v1.2.0-firefox.zip) (`930,423` B, SHA-256 `bc1e3bc3229391c588cf95213372a990f1759e85e0eaff39ff522afb2646acf6`)
-- **Checksums (`SHA256SUMS`):** [`SHA256SUMS`](SHA256SUMS) (pure-LF manifest, mirrored on [GitHub Release `v1.2.0`](https://github.com/1235357/zebra-techdocs-research-harness/releases/tag/v1.2.0))
+- [Archived checksums](SHA256SUMS) · [Current GitHub Release `v1.2.0`](https://github.com/1235357/zebra-techdocs-research-harness/releases/tag/v1.2.0)
 
-## Immediate offline install steps
+## Reproducing the earlier build
 
 ### Chrome & Chromium
 
