@@ -58,12 +58,21 @@ test('new tabs, cancelled clicks, reloads and an existing focus are left alone',
 });
 test('each page offering original SVGs shares the same keyboard return behavior',()=>{
   const html = fs.readdirSync(dir).filter(f=>f.endsWith('.html'));
-  let found=0;
+  const figures = new Map();
   for (const name of html) {
     const source=fs.readFileSync(path.join(dir,name),'utf8');
-    if (!/<a [^>]*href="[^"]+\.svg"/.test(source)) continue;
+    const links = [...source.matchAll(/<a\b[^>]*\bhref=["']([^"']+\.svg)["']/gi)];
+    if (!links.length) continue;
+    for (const [, href] of links) {
+      assert.ok(fs.statSync(path.join(dir, href)).isFile(), name + ' → ' + href);
+    }
     assert.equal(source.split('src="figure-return.js"').length,2,name);
-    found++;
+    figures.set(name, links.length);
   }
-  assert.equal(found,6);
+  // The handoff and install pages now link to the evidence pages.
+  // Every drawing, including any on a new page, must support Back.
+  for (const [page, minimum] of [
+    ['cases.html', 2], ['evidence-notes.html', 23],
+    ['original-docs-pilot.html', 24], ['report-print.html', 4],
+  ]) assert.ok(figures.get(page) >= minimum, page);
 });
