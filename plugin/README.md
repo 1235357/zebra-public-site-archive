@@ -1,4 +1,4 @@
-# Zebra TechDocs Assistant · v1.2.1 offline packages
+# Zebra TechDocs Assistant · v1.2.2 offline packages
 
 **These packages match the released [`docs/extension/`](../docs/extension/) ZIPs and [release checksums](../docs/extension/SHA256SUMS) byte-for-byte.**
 
@@ -6,11 +6,11 @@ Optional local browser extension for reviewing public Zebra TechDocs pages in Ch
 
 - **Flagship Engineering Report (canonical):** [Open interactive report](https://zebra-techdocs-practicum.vercel.app/)
 - **Setup page & live-test notes:** [Open assistant guide](https://1235357.github.io/zebra-public-site-archive/extension.html)
-- [Chrome Web Store · v1.1.0](https://chromewebstore.google.com/detail/techdocs-research-harness/fkjggallnfglobmgnmcjhhpbabpcdnbp)
+- [Chrome Web Store · v1.2.0 Published · v1.2.1 in review](https://chromewebstore.google.com/detail/techdocs-research-harness/fkjggallnfglobmgnmcjhhpbabpcdnbp)
 - [Updated two-page brief (PDF)](../docs/Zebra_Executive_Brief_2p.pdf)
 - **Extension source repository:** [github.com/1235357/zebra-techdocs-research-harness](https://github.com/1235357/zebra-techdocs-research-harness)
 
-## What is new in `v1.2.1`
+## What is new in `v1.2.2`
 
 - **Zero-key-first 10-rule local linter:** Runs locally in under half a second on live `techdocs.zebra.com` pages or pasted excerpts — no server, no API key.
 - **1:1 Google Native `/swarm` UI:** Sunlit Paper 2.0 + Midnight Ink multi-agent board separating scout, retrieval, blind citation verifier, and draft writer lanes.
@@ -31,30 +31,30 @@ Optional local browser extension for reviewing public Zebra TechDocs pages in Ch
 
 ## Completed live audit & honest limits (Dec 27, 2026)
 
-- **Zero-key Quick Guide Check & test suite:** **`220/220`** Browser Harness unit tests + **`120/120`** Portal JS tests PASS. Tested live on `10` `techdocs.zebra.com` pages (< 431 ms each on pages up to 300 KB), flagging real defects on StageNow, DataWedge, Xamarin, and Enterprise Home Screen (EHS) pages with zero false positives on clean DataWedge reference pages (`getactiveprofile`, `setconfig`, `switchtoprofile`, `softscantrigger`).
+- **Zero-key Quick Guide Check & test suite:** **`226/226`** Browser Harness unit tests + **`120/120`** Portal JS tests PASS. Tested live on `10` `techdocs.zebra.com` pages (< 431 ms each on pages up to 300 KB), flagging real defects on StageNow, DataWedge, Xamarin, and Enterprise Home Screen (EHS) pages with zero false positives on clean DataWedge reference pages (`getactiveprofile`, `setconfig`, `switchtoprofile`, `softscantrigger`).
 - **Completed live portal audit:** **`14` complete infected portals** (**`180` unique `/latest/` + root pages**, **`5,361` raw merge-conflict markers**, **`103` `var mxJSON` JS crashes**, **`13` `<head>` conflicts**, **`dcs/rfid` complete `3` pages / `13` markers**), **`70` Enterprise Browser `re2x` JS casing mismatches**, **`41` DataWedge 15.0 APIs (`0/39` `sendOrderedBroadcast`, `16/41` `#example`)**, **`104` unique live 404s**, and **`599` Mobile Computing Software threads reconciled / `682` screened**.
 - **Forum access limit:** Automated requests to `developer.zebra.com` returned HTTP `403` access denied (no bypass attempted). Live forum threads require interactive browsing or captured public snapshots.
-- **Optional multi-agent AI runs:** The `v1.2.1` deterministic-hybrid Swarm runtime executes `@scout`, `@docs` (10 rules), and `@patterns` locally in JS (`0` LLM calls), completing verified live Single-Q audits in **`47 s / 6 calls`** (`20.2k` tokens, `1` verified diff) and 3-case batches in **`112 s / 11 calls`** (`46.8k` tokens, `3/3` adjudicated). For instant everyday review, start with **Quick Guide Check (No Key)**.
+- **Optional multi-agent AI runs:** The `v1.2.2` deterministic-hybrid Swarm runtime executes `@scout`, `@docs` (10 rules), and `@patterns` locally in JS (`0` LLM calls), completing verified live Single-Q audits in **`47 s / 6 calls`** (`20.2k` tokens, `1` verified diff) and 3-case batches in **`112 s / 11 calls`** (`46.8k` tokens, `3/3` adjudicated). For instant everyday review, start with **Quick Guide Check (No Key)**.
 
-## Release packages (`v1.2.1`)
+## Release packages (`v1.2.2`)
 
-- **Verified deterministic `v1.2.1` offline packages (`61` files each · `220/220` unit tests PASS):**
-  - Chrome package (`v1.2.1`): [`techdocs-research-harness-v1.2.1-cws.zip`](techdocs-research-harness-v1.2.1-cws.zip) (`959,783` B, SHA-256 `6004678ece7974ba0c48e1f913e376ff800d276834a6f2241b941ecad115efc5`)
-  - Firefox 140+ package (`v1.2.1`): [`techdocs-research-harness-v1.2.1-firefox.zip`](techdocs-research-harness-v1.2.1-firefox.zip) (`959,866` B, SHA-256 `229573f9ba7efb24a487f7127a5a7887cda5e2b65f4951038057e25123a00e78`)
-- [Package checksums](SHA256SUMS) · [Current GitHub Release `v1.2.1`](https://github.com/1235357/zebra-techdocs-research-harness/releases/tag/v1.2.1)
+- **Verified deterministic `v1.2.2` offline packages (`61` files each · `226/226` unit tests PASS):**
+  - Chrome package (`v1.2.2`): [`techdocs-research-harness-v1.2.2-cws.zip`](techdocs-research-harness-v1.2.2-cws.zip) (`964,355` B, SHA-256 `be1f703ea6b24c140fc8d23a9c59a58b6691a7fef86a6876970b1e80e0cd6cc6`)
+  - Firefox 140+ package (`v1.2.2`): [`techdocs-research-harness-v1.2.2-firefox.zip`](techdocs-research-harness-v1.2.2-firefox.zip) (`964,438` B, SHA-256 `4a462b97c3d502a5a53c1ac12839d14ca6aa9450194dbd1490217426b8c19529`)
+- [Package checksums](SHA256SUMS) · [Current GitHub Release `v1.2.2`](https://github.com/1235357/zebra-techdocs-research-harness/releases/tag/v1.2.2)
 
 ## Offline installation
 
 ### Chrome & Chromium
 
-1. Download and unzip the `v1.2.1` Chrome package ([`techdocs-research-harness-v1.2.1-cws.zip`](techdocs-research-harness-v1.2.1-cws.zip), `959,783` B).
+1. Download and unzip the `v1.2.2` Chrome package ([`techdocs-research-harness-v1.2.2-cws.zip`](techdocs-research-harness-v1.2.2-cws.zip), `964,355` B).
 2. Open `chrome://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Click the **Zebra TechDocs Assistant** toolbar icon and open **Ask & Audit -> Quick Guide Check (No Key)**.
 
 ### Firefox 140+
 
-1. Download the `v1.2.1` Firefox package ([`techdocs-research-harness-v1.2.1-firefox.zip`](techdocs-research-harness-v1.2.1-firefox.zip), `959,866` B).
+1. Download the `v1.2.2` Firefox package ([`techdocs-research-harness-v1.2.2-firefox.zip`](techdocs-research-harness-v1.2.2-firefox.zip), `964,438` B).
 2. Open `about:debugging` and select **This Firefox**.
 3. Click **Load Temporary Add-on** and choose the downloaded package archive.
 4. Firefox removes temporary add-ons on restart.
