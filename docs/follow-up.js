@@ -1,5 +1,14 @@
+function openAncestors(node) {
+  let cur = node?.parentElement;
+  while (cur) {
+    if (cur.tagName === 'DETAILS' && !cur.open) cur.open = true;
+    cur = cur.parentElement;
+  }
+}
+
 function openLinkedCase(event) {
   const id = location.hash.slice(1);
+  if (!id) return;
   if (id === 'support-finder') {
     const previous = event?.oldURL ? new URL(event.oldURL).hash : '';
     const result = Array.from(document.querySelectorAll('#support-finder ol a')).find(a => a.hash === previous);
@@ -8,14 +17,19 @@ function openLinkedCase(event) {
     target.scrollIntoView({block: 'nearest'});
     return;
   }
-  if (!/^(?:NEW|BODY|targeted-BODY)-[a-f0-9]{10}$/.test(id)) return;
-  const caseCard = document.getElementById(id);
-  if (!caseCard) return;
-  const details = caseCard.matches('details') ? caseCard : caseCard.querySelector('details');
+  const targetEl = document.getElementById(id);
+  if (!targetEl) return;
+  openAncestors(targetEl);
+  if (targetEl.tagName === 'DETAILS' && !targetEl.open) targetEl.open = true;
+  if (!/^(?:NEW|BODY|targeted-BODY)-[a-f0-9]{10}$/.test(id)) {
+    targetEl.scrollIntoView();
+    return;
+  }
+  const details = targetEl.matches('details') ? targetEl : targetEl.querySelector('details');
   if (!details) return;
   details.open = true;
   details.querySelector('summary').focus({preventScroll: true});
-  caseCard.scrollIntoView();
+  targetEl.scrollIntoView();
 }
 window.addEventListener('hashchange', openLinkedCase);
 
