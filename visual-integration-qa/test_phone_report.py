@@ -20,6 +20,19 @@ class PhoneReport(unittest.TestCase):
         # Remove only the four new screen-only blocks to compare the December report.
         restored, removed = MOBILE.subn("", BODY)
         self.assertEqual(removed, 4)
+        # The client edition added an archive banner, changed the byline
+        # and moved three sections to evidence-notes.html. Verify those edits
+        # separately before comparing with the original December report.
+        self.assertEqual(hashlib.sha256(restored.encode()).hexdigest(),
+                         "5bc5a099bbc26cac555457d04779f956d579509a0298aea18305c3ca3e3e24f4")
+        evidence = (DOCS / "evidence-notes.html").read_text(encoding="utf-8")
+        for anchor in ("success-signal", "method", "pilot"):
+            self.assertEqual(restored.count(f'evidence-notes.html#{anchor}"'), 1)
+            self.assertIn(f'id="{anchor}"', evidence)
+        restored = re.sub(r'<p class="scope-note">.*?</p>\n', "", restored, count=1)
+        restored = restored.replace("Historical Archive / Zebra", "Northwestern FORGE / Zebra", 1)
+        restored = restored.replace("zebra-public-site-archive/evidence-notes.html#",
+                                    "zebra-public-site-archive/#")
         self.assertEqual(hashlib.sha256(restored.encode()).hexdigest(),
                          "3505e7a5ec48df0f0ae6ab1719bbd762cdb1a2be01fbc27d37bf06634fea407a")
         self.assertIn(".figure-reading{display:none}", REPORT)
