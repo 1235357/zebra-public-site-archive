@@ -45,10 +45,11 @@ function readDocs(s){
  }
  return {groups, inconsistent:[...tasks.values()].some(x=>x.size>1)};
 }
+const supportColumns=['case_id','response_id','guide_edition','response_type_answer_clarify_hold','expected_response_type_answer_clarify_hold','citation_url_and_section','applicable_source_yes_no','material_claims_supported_yes_no_na','necessary_fact_requested_yes_no_na','unsupported_claim_count','sendable_yes_no','lookup_seconds','review_seconds'];
 function readSupport(s,responseIds){
  const rows=parse(s);const m=new Map();
  for(const r of rows){
-  need(r,['case_id','response_id','guide_edition','response_type_answer_clarify_hold','expected_response_type_answer_clarify_hold','citation_url_and_section','applicable_source_yes_no','material_claims_supported_yes_no_na','necessary_fact_requested_yes_no_na','unsupported_claim_count','sendable_yes_no','lookup_seconds','review_seconds']);
+  need(r,supportColumns);
   if(!r.case_id||!r.response_id)throw Error('Each support row needs a case ID and a response ID.');
   if(responseIds.has(r.response_id))throw Error('Duplicate response ID '+r.response_id+'. Check for a repeated reply or file.');
   responseIds.add(r.response_id);
@@ -100,4 +101,31 @@ document.getElementById('pilot-read-support').addEventListener('click',()=>show(
  if(!s.complete)return 'No fully scored pairs yet. '+incomplete;
  return metric('Manual replies passing review',s.m,s.complete)+' scored pairs\n'+metric('Tool-assisted replies passing review',s.t,s.complete)+' scored pairs\n'+incomplete+'\nMedian review time in scored pairs: manual '+med(s.times[0])+' s, tool-assisted '+med(s.times[1])+' s. A justified hold can pass even when the issue remains unresolved.';
 }));
+
+// Synthetic rows stay in memory and use the same scorer as the two CSV files.
+function setupExample(){
+ const element=name=>document.getElementById('pilot-example-'+name);
+ const modes=['original','repeat','missing','zero'];
+ const result=element('result');
+ function exampleRow(side,id,seconds){
+  element(side).textContent=id+' · '+(seconds===''?'missing':seconds+' s');
+  return supportColumns.join(',')+'\n'+['C1',id,'edition-1','answer','answer','guide #3','yes','yes','na',0,'yes',10,seconds].join(',');
+ }
+ function compare(mode){
+  for(const name of modes)element(name).setAttribute('aria-pressed',String(name===mode));
+  const manual=exampleRow('manual','R7','8');
+  const assisted=exampleRow('assisted',mode==='repeat'?'R7':'R9',mode==='missing'?'':mode==='zero'?'0':'8');
+  try{
+   const s=paired(manual,assisted);
+   result.textContent=s.pending
+    ? s.pending+' pair pending. R9 needs a review time, even if it was zero.'
+    : s.complete+' pair scored. Manual '+s.m+'/'+s.complete+' · Tool-assisted '+s.t+'/'+s.complete+'.'+(mode==='zero'?' R9 took '+med(s.times[1])+' s. A recorded zero counts.':'');
+  }catch(error){
+   result.textContent='Scoring stopped. '+error.message;
+  }
+ }
+ for(const mode of modes)element(mode).addEventListener('click',()=>compare(mode));
+ compare('original');
+}
+if(document.getElementById('pilot-example-result'))setupExample();
 })();

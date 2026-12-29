@@ -23,7 +23,19 @@ class PhoneReport(unittest.TestCase):
         # The client edition added an archive banner, changed the byline
         # and moved three sections to evidence-notes.html. Verify those edits
         # separately before comparing with the original December report.
-        self.assertEqual(hashlib.sha256(restored.encode()).hexdigest(),
+        # The live handoff version is allowed to change. Verify it against
+        # DELIVERY.md and its two shipped bundles before checking every
+        # other byte against the original client-edition fingerprint.
+        heading = (DOCS.parent / "DELIVERY.md").read_text(encoding="utf-8").splitlines()[0]
+        version = re.fullmatch(r"# Zebra TechDocs delivery \(`(v\d+\.\d+\.\d+)`\)", heading)
+        self.assertIsNotNone(version)
+        for target in ("cws", "firefox"):
+            name = f"techdocs-research-harness-{version[1]}-{target}.zip"
+            self.assertTrue((DOCS / "extension" / name).is_file(), name)
+        banner = f"and the <code>{version[1]}</code> handoff"
+        self.assertEqual(restored.count(banner), 1)
+        original = restored.replace(banner, "and the <code>v1.2.0</code> handoff", 1)
+        self.assertEqual(hashlib.sha256(original.encode()).hexdigest(),
                          "5bc5a099bbc26cac555457d04779f956d579509a0298aea18305c3ca3e3e24f4")
         evidence = (DOCS / "evidence-notes.html").read_text(encoding="utf-8")
         for anchor in ("success-signal", "method", "pilot"):

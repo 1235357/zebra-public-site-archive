@@ -1,7 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#fbfaf8">
 <script>(function(){try{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){document.documentElement.classList.add("embed-mode");}if(localStorage.getItem("sunlit-paper-variant")==="forest"){document.documentElement.setAttribute("data-paper","forest");}}catch(e){}})();</script>
-<title>Zebra TechDocs | Evidence and methods</title><meta name="description" content="Historical December 11 documentation findings, public case register, and methods archive."><link rel="stylesheet" href="report.css"><link rel="canonical" href="https://1235357.github.io/zebra-public-site-archive/evidence-notes.html"><link rel="stylesheet" href="patterns.css?v=c4f5bbbba1c5"><script defer src="pilot-score.js?v=2"></script><link rel="stylesheet" href="client-report-intro.css?v=3"><link rel="stylesheet" media="screen" href="reading-controls.css">
+<title>Zebra TechDocs | Evidence and methods</title><meta name="description" content="Historical December 11 documentation findings, public case register, and methods archive."><link rel="stylesheet" href="report.css"><link rel="canonical" href="https://1235357.github.io/zebra-public-site-archive/evidence-notes.html"><link rel="stylesheet" href="patterns.css?v=c4f5bbbba1c5"><script defer src="pilot-score.js?v=4"></script><link rel="stylesheet" href="client-report-intro.css?v=3"><link rel="stylesheet" media="screen" href="reading-controls.css">
+<style>
+#local-pilot-preview button, #local-pilot-preview input::file-selector-button {
+  min-block-size:44px; padding:.5rem .7rem; border:1px solid var(--accent); border-radius:.3rem;
+  background:var(--panel); color:var(--accent); font:650 .94rem/1.3 var(--reading); cursor:pointer;
+}
+#local-pilot-preview button:hover, #local-pilot-preview input::file-selector-button:hover { background:var(--tint) }
+#local-pilot-preview button[aria-pressed="true"], #local-pilot-preview button:not([aria-pressed]) { background:var(--accent); color:var(--panel) }
+#local-pilot-preview .pilot-file, .pilot-choices { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap }
+#local-pilot-preview input { max-width:100%; min-width:0; font:inherit }
+#local-pilot-preview input::file-selector-button { margin-inline-end:.6rem }
+.pilot-example { background:var(--panel); border:1px solid var(--line); padding:.85rem; margin-block:1rem }
+.pilot-example h3, .pilot-example p { margin:0 }
+.pilot-example dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:.75rem 0; border-block:1px solid var(--line-subtle); padding-block:.5rem }
+.pilot-example dl > div { display:grid; grid-template-rows:1fr auto }
+.pilot-example dt { font-size:.91rem; color:var(--muted) }
+.pilot-example dd { margin:0; color:var(--ink); font:650 1rem/1.5 var(--code) }
+.pilot-example .pilot-choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-inline-size:39rem }
+@media (max-width:800px) { .pilot-example .pilot-choices { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+#local-pilot-preview .pilot-choices button { flex:1 1 auto; padding-inline:.45rem }
+#pilot-example-result { margin-top:.75rem; font-weight:650; color:var(--accent) }
+</style>
 <script defer src="report-link-compat.js?v=4"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -117,18 +138,33 @@
 <div class="figure-reading"><dl class="figure-pairs"><div><dt>Developer task</dt><dd>Choose the right action and find a way to verify the result.</dd></div><div><dt>Support reply</dt><dd>Match each key claim to a source or state its limit.</dd></div></dl></div>
 <div class="diagram-scroll-frame"><a href="figures/pilot-pass-criteria.svg"><img src="figures/pilot-pass-criteria.svg" alt="Before posting, measure whether the reader can take the right action and verify it. After posting, check every key claim against the applicable source." loading="lazy"></a></div><figcaption>Different outcomes need different scores. <a href="figures/pilot-pass-criteria.drawio" download>Editable Draw.io</a> · <a href="figures/pilot-pass-criteria.svg">Open full size</a></figcaption></figure>
 <details class="scope-note"><summary>How to read the pilot results and what it takes to maintain</summary><p>For the first trial, report correct completions out of assigned attempts, plus time and requests for help. Do not report this as a reduction in forum traffic. To measure posts avoided, Zebra would need a separate rollout with comparable traffic, task mix and a pre-agreed observation period.</p><p>For the second trial, report sendable replies and unsupported claims by arm, separated into direct answers, clarification questions and holds. Count a reply as sendable only if it makes the right kind of response for that case. Report review time separately and retain disagreements until a second reviewer has resolved them.</p><p>The optional extension uses browser storage; the pilot does not require a separate database. Live model runs require an approved endpoint. Track source refresh time, writer review time and extension upkeep separately from model charges. The blanks are planning tools, not observed results.</p></details><p><a href="extension.html#adoption-check">See what Zebra would have to maintain and what to measure</a>. The frozen export includes fee examples that are not validated quotes or measured costs.</p><details id="score-pilot" class="scope-note"><summary>Summarize completed scorecards without uploading them</summary>
-<p>This page summarizes the scores reviewers enter. Use study IDs and leave out participant names. The page reads the CSV files in this tab without uploading their contents.</p>
 <div id="local-pilot-preview" hidden>
+<div class="pilot-example" role="group" aria-labelledby="pilot-example-title">
+<h3 id="pilot-example-title">Can both replies count?</h3>
+<p><strong>Synthetic case C1.</strong> Both entries are marked sendable.</p>
+<dl>
+<div><dt>Manual review</dt><dd id="pilot-example-manual"></dd></div>
+<div><dt>Tool-assisted review</dt><dd id="pilot-example-assisted"></dd></div>
+</dl>
+<div class="pilot-choices">
+<button type="button" id="pilot-example-original" aria-pressed="true" aria-controls="pilot-example-result">Original pair</button>
+<button type="button" id="pilot-example-repeat" aria-pressed="false" aria-controls="pilot-example-result">Reuse R7</button>
+<button type="button" id="pilot-example-missing" aria-pressed="false" aria-controls="pilot-example-result">Hide time</button>
+<button type="button" id="pilot-example-zero" aria-pressed="false" aria-controls="pilot-example-result">Record 0 s</button>
+</div>
+<p id="pilot-example-result" role="status" aria-atomic="true"></p>
+</div>
+<p>Use study IDs and leave out participant names. Your CSV files stay in this tab.</p>
 <h3>Before posting: did the reader finish the task?</h3>
 <p>Use the <a href="pilot-docs-scorecard.csv" download>reading scorecard</a> with both original and revised arms. Keep unfinished attempts in the file. A pass needs the correct action, matching edition, a way to verify it, no help, and completion within the fixed time.</p>
-<p><label for="pilot-docs-file">Reading scorecard CSV</label> <input id="pilot-docs-file" type="file" accept=".csv,text/csv"> <button id="pilot-read-docs" type="button">Summarize reading results</button></p>
+<p class="pilot-file"><label for="pilot-docs-file">Reading scorecard CSV</label> <input id="pilot-docs-file" type="file" accept=".csv,text/csv"> <button id="pilot-read-docs" type="button">Summarize reading results</button></p>
 <p id="pilot-docs-result" class="summary-card pilot-result-pre" role="status">No file read yet.</p>
 <h3>After posting: could support safely send the reply?</h3>
 <p>Use one <a href="pilot-support-scorecard.csv" download>support scorecard</a> for manual replies and one for tool-assisted replies. List each <code>case_id</code> once in each file. Give every row a <code>response_id</code> unique across both files, even when scores are pending.</p>
-<p>For case C1, replies R7 and R9 can earn identical scores. Reusing R7 anywhere in the two files stops the comparison. Only fully scored pairs count toward pass rates and review times.</p>
+<p>Only fully scored pairs count toward pass rates and review times.</p>
 <p>Confirm that two people wrote the replies independently. The page cannot tell who wrote them or detect a copy given a new ID.</p>
-<p><label for="pilot-manual-file">Manual support CSV</label> <input id="pilot-manual-file" type="file" accept=".csv,text/csv"></p>
-<p><label for="pilot-assisted-file">Tool-assisted support CSV</label> <input id="pilot-assisted-file" type="file" accept=".csv,text/csv"></p>
+<p class="pilot-file"><label for="pilot-manual-file">Manual support CSV</label> <input id="pilot-manual-file" type="file" accept=".csv,text/csv"></p>
+<p class="pilot-file"><label for="pilot-assisted-file">Tool-assisted support CSV</label> <input id="pilot-assisted-file" type="file" accept=".csv,text/csv"></p>
 <p><button id="pilot-read-support" type="button">Compare scored pairs</button></p>
 <p id="pilot-support-result" class="summary-card pilot-result-pre" role="status">No files read yet.</p>
 </div>
