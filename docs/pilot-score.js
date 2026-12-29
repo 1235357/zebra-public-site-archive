@@ -45,12 +45,14 @@ function readDocs(s){
  }
  return {groups, inconsistent:[...tasks.values()].some(x=>x.size>1)};
 }
-function readSupport(s){
- const rows=parse(s);const m=new Map(), ids=new Set();
+function readSupport(s,responseIds){
+ const rows=parse(s);const m=new Map();
  for(const r of rows){
   need(r,['case_id','response_id','guide_edition','response_type_answer_clarify_hold','expected_response_type_answer_clarify_hold','citation_url_and_section','applicable_source_yes_no','material_claims_supported_yes_no_na','necessary_fact_requested_yes_no_na','unsupported_claim_count','sendable_yes_no','lookup_seconds','review_seconds']);
   if(!r.case_id||!r.response_id)throw Error('Each support row needs a case ID and a response ID.');
-  unique(ids,r.response_id);if(m.has(r.case_id))throw Error('Duplicate case ID: '+r.case_id+'.');
+  if(responseIds.has(r.response_id))throw Error('Duplicate response ID '+r.response_id+'. Check for a repeated reply or file.');
+  responseIds.add(r.response_id);
+  if(m.has(r.case_id))throw Error('Duplicate case ID: '+r.case_id+'.');
   const expected=actual(r.expected_response_type_answer_clarify_hold), type=actual(r.response_type_answer_clarify_hold), source=actual(r.applicable_source_yes_no), claims=actual(r.material_claims_supported_yes_no_na), ask=actual(r.necessary_fact_requested_yes_no_na), ready=actual(r.sendable_yes_no);
   const unsupported=r.unsupported_claim_count!==''&&/^\d+$/.test(r.unsupported_claim_count)?Number(r.unsupported_claim_count):null;
   const review=secs(r.review_seconds), lookup=secs(r.lookup_seconds);
@@ -65,7 +67,8 @@ function readSupport(s){
  return m;
 }
 function paired(a,b){
- const left=readSupport(a),right=readSupport(b);
+ const responseIds=new Set();
+ const left=readSupport(a,responseIds),right=readSupport(b,responseIds);
  if(!left.size&&!right.size)return {empty:true};
  if(left.size!==right.size||[...left.keys()].some(k=>!right.has(k)))throw Error('Manual and tool-assisted files must list the same case IDs, including cases without a completed response.');
  let m=0,t=0,pending=0;const times=[[],[]];
@@ -93,6 +96,8 @@ document.getElementById('pilot-read-docs').addEventListener('click',()=>show('pi
 }));
 document.getElementById('pilot-read-support').addEventListener('click',()=>show('pilot-support-result',async()=>{
  const s=paired(await file('pilot-manual-file'),await file('pilot-assisted-file'));if(s.empty)return 'Blank scorecards. No replies were measured.';
- return metric('Manual safe replies',s.m,s.complete)+' paired and scored\n'+metric('Tool-assisted safe replies',s.t,s.complete)+' paired and scored\n'+s.pending+' incomplete out of '+s.assigned+' assigned.\nMedian review time in scored pairs: manual '+(med(s.times[0])??'not measured')+' s; tool '+(med(s.times[1])??'not measured')+' s. A justified hold can pass; it is not a verified fix.';
+ const incomplete=s.pending+' incomplete out of '+s.assigned+' assigned.';
+ if(!s.complete)return 'No fully scored pairs yet. '+incomplete;
+ return metric('Manual replies passing review',s.m,s.complete)+' scored pairs\n'+metric('Tool-assisted replies passing review',s.t,s.complete)+' scored pairs\n'+incomplete+'\nMedian review time in scored pairs: manual '+med(s.times[0])+' s, tool-assisted '+med(s.times[1])+' s. A justified hold can pass even when the issue remains unresolved.';
 }));
 })();
